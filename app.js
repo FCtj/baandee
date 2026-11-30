@@ -242,7 +242,7 @@ class MapView {
   bind() {
     const el = this.w, pts = new Map(); let moved = false, d0 = 0, m0 = 0;
     el.addEventListener('pointerdown', e => {
-      if (e.target.closest('button')) return;
+      if (e.target.closest('button,a,.credit,.mempty')) return;
       el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) { moved = false; this.start = [e.clientX, e.clientY]; }
       if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); m0 = this.mpp; }
       el.classList.add('drag');
@@ -398,7 +398,7 @@ function passes(l) {
 }
 function applyFilters() { S.filtered = S.listings.filter(l => l.status === 'live' && l.sec === S.tab && passes(l)); S.pinDirty = true; MV && MV.req(); updateList(); renderCities(); }
 
-function setCredit() { const el = $('#credit'); if (!el) return; el.innerHTML = (TILES.ok !== false ? `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · ` : '') + esc(t('map_note') + ' · ' + t('approx')); }
+function setCredit() { const el = $('#credit'); if (!el) return; const open = S.creditOpen; el.innerHTML = (TILES.ok !== false ? `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>` : `<span>BaanDee</span>`) + `<button type="button" class="cinfo" data-credit aria-expanded="${!!open}" aria-label="${esc(t('map_info'))}">i</button>` + (open ? `<span class="cmore">${esc(t('map_note') + ' · ' + t('approx'))}</span>` : ''); }
 /* ================= header, tabs, filter bar ================= */
 function renderStatic() {
   document.documentElement.lang = S.lang;
@@ -497,6 +497,7 @@ function updateList() {
   $('#cards').innerHTML = shown.length ? shown.map(l => card(l)).join('') + (S.inView.length > S.shown ? `<button type="button" class="btn2 morebtn" data-more>${esc(t('more'))} (${S.inView.length - S.shown})</button>` : '')
     : `<div class="empty"><p>${esc(t('empty_view'))}</p><button type="button" class="btn2" data-wholecity>${esc(t('whole_city'))}</button></div>`;
   fillSnaps($('#cards'));
+  $('#mempty').hidden = !!S.inView.length || !S.filtered.length;
   setToggle();
 }
 function setToggle() {
@@ -702,6 +703,7 @@ document.addEventListener('click', e => {
   if ('reset' in d) { S.f[S.tab] = blankF(); S.q = ''; $('#q').value = ''; renderFbar(); return applyFilters(); }
   if ('clearq' in d) { S.q = ''; $('#q').value = ''; renderFbar(); return applyFilters(); }
   if ('more' in d) { S.shown += 30; return updateList(); }
+  if ('credit' in d) { S.creditOpen = !S.creditOpen; return setCredit(); }
   if ('wholecity' in d) return MV.setCity(MV.city);
   if (d.post) return choosePost(d.post);
   if ('backpost' in d) return openPost();
@@ -743,6 +745,14 @@ $('#postBtn').addEventListener('click', openPost);
 $('#adminBtn').addEventListener('click', openAdmin);
 $('#menuBtn').addEventListener('click', e => { e.stopPropagation(); const m = $('#menu'); m.hidden = !m.hidden; $('#menuBtn').setAttribute('aria-expanded', !m.hidden); });
 $('#home').addEventListener('click', e => { e.preventDefault(); closeDetail(); MV.setCity('vte'); });
+function showNearby() {
+  let pool = S.filtered.filter(l => l.city === MV.city);
+  if (!pool.length) { const cnt = {}; for (const l of S.filtered) cnt[l.city] = (cnt[l.city] || 0) + 1; const best = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]; if (!best) return; MV.setCity(best); return; }
+  const near = pool.map(l => [l, (l.x - MV.cx) ** 2 + (l.y - MV.cy) ** 2]).sort((a, b) => a[1] - b[1]).slice(0, 4).map(a => a[0]);
+  const b = [MV.cx, MV.cy, MV.cx, MV.cy]; for (const l of near) { b[0] = Math.min(b[0], l.x); b[1] = Math.min(b[1], l.y); b[2] = Math.max(b[2], l.x); b[3] = Math.max(b[3], l.y); }
+  MV.fit([b[0] - 300, b[1] - 300, b[2] + 300, b[3] + 300], 1);
+}
+$('#memptyBtn').addEventListener('click', showNearby);
 $('#zin').addEventListener('click', () => MV.zoomAt(.5, MV.W / 2, MV.H / 2));
 $('#zout').addEventListener('click', () => MV.zoomAt(2, MV.W / 2, MV.H / 2));
 $('#vtog').addEventListener('click', () => { const b = document.body; const toList = b.classList.contains('v-map'); b.classList.toggle('v-map', !toList); b.classList.toggle('v-list', toList); setToggle(); if (!toList) MV.resize(); });
