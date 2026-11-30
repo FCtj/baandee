@@ -131,8 +131,14 @@ button{cursor:pointer}
 .mcity{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 80px)}
 .mcity button{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);font-size:13px;font-weight:700;color:var(--sub);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .mcity button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.credit a{color:inherit}
-.credit{position:absolute;left:8px;bottom:6px;max-width:calc(100% - 250px);font-size:12px;color:var(--sub);text-shadow:0 0 3px var(--m-halo),0 0 3px var(--m-halo)}
+.credit{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 250px);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.88);color:#3b4450;border-radius:4px;padding:2px 4px 2px 7px;font-size:12px;line-height:1.5}
+.credit a{color:#1f3b5c}
+.cinfo{width:22px;height:22px;border:1px solid #c7cdd4;border-radius:50%;background:#fff;color:#3b4450;font:700 12px/1 serif;padding:0}
+.cmore{flex-basis:100%;padding:0 0 3px}
+.mempty{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#191f28;color:#fff;border-radius:22px;padding:6px 6px 6px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;max-width:calc(100% - 24px)}
+.mempty span{overflow:hidden;text-overflow:ellipsis}
+.mempty button{flex:none;height:34px;border:0;border-radius:17px;background:#fff;color:#191f28;font-weight:700;font-size:13px;padding:0 12px}
+.ps{display:none}
 .legend{position:absolute;right:14px;bottom:10px;display:flex;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--sub)}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
 /* detail */
@@ -231,12 +237,17 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px;
 .vtog{display:none}
 @media(max-width:1180px){.hd .mini{display:none}.menu .msel{display:flex}.hb .lbl{display:none}}
 @media(max-width:899px){
-.hd{flex-wrap:wrap;gap:0 10px;padding:0 12px}
-.logo{height:52px}.logo small{display:none}
-.hr{order:2}
-.tabs{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 6px;flex:1 1 100%}
-.tabs button{height:44px}
-.q{order:4;flex:1 1 100%;max-width:none;margin:0 0 10px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo acts" "tabs tabs" "q q";column-gap:8px;padding:0 12px;min-height:0}
+.logo{grid-area:logo;height:52px;min-width:0;overflow:hidden}.logo small{display:none}
+.logo b{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo svg{flex:none}
+.hr{grid-area:acts;gap:5px;margin:0}
+.hb{height:38px;padding:0 9px}
+.pb{height:38px;padding:0 12px}.pl{display:none}.ps{display:inline}
+.tabs{grid-area:tabs;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 6px}
+.tabs button{height:42px}
+.q{grid-area:q;max-width:none;margin:0 0 10px}
+.q input{height:40px}
 .fbar{padding:8px 12px}
 .app{grid-template-columns:1fr}
 .app .list,.app .map{grid-area:1/1}
@@ -246,12 +257,14 @@ body.v-list .map{visibility:hidden}
 .vtog{display:flex;align-items:center;gap:6px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:35;height:44px;padding:0 18px;border:0;border-radius:22px;background:#191f28;color:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .vtog svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 .legend{display:none}
-.credit{right:8px;bottom:74px;max-width:none}
+.credit{bottom:74px;max-width:calc(100% - 16px)}
+.mempty{bottom:132px}
 .mcity{right:66px}
 .menu{left:12px;right:12px;width:auto;top:52px}
 form.f{grid-template-columns:1fr}
 .panel{padding:18px 16px}
 }
+@media(max-width:340px){.logo b{display:none}}
 @media(max-width:420px){.it{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 14px}.th{width:104px;height:80px}.pr{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -269,7 +282,7 @@ form.f{grid-template-columns:1fr}
     <select class="mini curSel" aria-label="Currency"></select>
     <button class="hb" id="savedBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl" data-i="saved"></span><em id="savedN">0</em></button>
     <button class="hb" id="loginBtn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl" id="loginLbl"></span></button>
-    <button class="pb" id="postBtn" type="button" data-i="post"></button>
+    <button class="pb" id="postBtn" type="button"><span class="pl" data-i="post"></span><span class="ps" data-i="post_s"></span></button>
     <button class="hb" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="vh" data-i="menu"></span></button>
   </div>
   <div class="menu" id="menu" hidden>
@@ -299,6 +312,7 @@ form.f{grid-template-columns:1fr}
     <div class="mctl"><button type="button" id="zin">+</button><button type="button" id="zout">−</button></div>
     <div class="legend" id="legend"></div>
     <div class="credit" id="credit"></div>
+    <div class="mempty" id="mempty" hidden><span data-i="empty_near"></span><button type="button" id="memptyBtn" data-i="show_near"></button></div>
   </section>
   <aside class="detail" id="detail" hidden></aside>
 </div>
