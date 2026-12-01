@@ -367,6 +367,87 @@ body.v-mkt .mfab{display:flex}
 .mylist svg{width:20px;height:20px;stroke:var(--sub);fill:none;stroke-width:1.9;flex:none}
 .mylist span{flex:1}
 .mylist em{font-style:normal;color:var(--mute);font-weight:600}
+/* deal guide and contracts */
+.dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.dact .btn2{display:inline-flex;align-items:center;gap:6px}
+.dact svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
+.docs{position:fixed;left:0;right:0;top:0;bottom:var(--bn);z-index:43;background:rgba(10,14,20,.45);display:flex;justify-content:center}
+.dw{width:100%;max-width:780px;height:100%;background:var(--bg);display:flex;flex-direction:column}
+.dhd{flex:none;display:flex;align-items:center;gap:4px;height:52px;padding:0 6px;border-bottom:1px solid var(--line)}
+.dhd h2{flex:1;margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dhd button{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.dhd svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+.dtabs{flex:none;display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);padding:0 6px}
+.dtabs::-webkit-scrollbar{display:none}
+.dtabs button{flex:none;height:44px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;font:700 14px var(--ff);color:var(--sub);white-space:nowrap}
+.dtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.dtabs em{font-style:normal;font-size:11px;background:var(--pri);color:#fff;border-radius:9px;padding:0 6px;margin-left:2px}
+.dbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 28px}
+.dseg{display:inline-flex;margin:0 0 12px}
+.dtop2{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.prog{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.prog span{display:block;height:100%;background:var(--pri);transition:width .2s}
+.progt{margin:6px 0 4px;font-size:13px;color:var(--mute)}
+.ck-sec h3,.srch{font-size:15px;margin:22px 0 6px}
+.ck{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--pri)}
+.ck p{margin:0;font-size:15px;line-height:1.55}
+.ck input:checked+span p{color:var(--mute)}
+.ck small,.pcard small{display:block;margin-top:4px;color:var(--mute);font-size:12px}
+.ck small a,.pcard small a,.srcs a{color:var(--pri)}
+.dnote{background:var(--pri-soft);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;margin:14px 0}
+.dnote.warn{background:light-dark(#fff4e5,#33281a)}
+.srcs{margin:0;padding-left:20px;font-size:13px;line-height:1.5}
+.srcs li{margin:5px 0;overflow-wrap:anywhere}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:0 0 10px}
+.pcard .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.pcard .ph span{color:var(--sub);font-size:14px}
+.pcard p{margin:6px 0 0;font-size:14px;line-height:1.55}
+.pcard .ask em{font-style:normal;font-weight:700;color:var(--pri);margin-right:6px}
+.tfields{margin:0;padding-left:22px;font-size:14px;line-height:1.6}
+.tfields li{margin:4px 0}
+.cform fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+.cform legend{font-weight:800;font-size:15px;padding:0;margin:0 0 8px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frm label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--sub);min-width:0}
+.frm label.w{grid-column:1/-1}
+.frm input,.frm select,.frm textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:500 16px var(--ff);background:var(--bg);color:var(--ink)}
+.frm textarea{height:auto;min-height:78px;padding:8px 10px;resize:vertical}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:none;border-color:var(--pri)}
+.cbar{position:sticky;bottom:-28px;display:flex;gap:8px;padding:10px 0 12px;margin-top:8px;background:var(--bg);border-top:1px solid var(--line)}
+.cbar .btnp{flex:1}
+.mine{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mine b{display:block}.mine small{display:block;color:var(--mute);font-size:13px}
+.mact{display:flex;gap:6px}.mact .btn2{height:36px;padding:0 12px}.mact .del{color:#d6336c}
+.ctwrap{background:var(--soft);border-radius:12px;padding:12px;overflow-x:auto}
+.ct{background:#fff;color:#111;max-width:760px;margin:0 auto;padding:30px 28px;border:1px solid #dde1e6;border-radius:6px;font:14px/1.7 "Noto Sans Lao Looped","Noto Sans","Noto Sans KR",var(--ff)}
+.ct-nat{text-align:center;margin-bottom:14px}
+.ct-nat b{display:block;font-size:15px}.ct-nat span{display:block;font-size:13px}.ct-nat i{display:block;font-style:normal;color:#666;font-size:11px}
+.ct h1{text-align:center;font-size:19px;margin:6px 0 12px;line-height:1.45}
+.ct h1 small{display:block;font-size:14px;font-weight:600;color:#444}
+.ct .tr{display:block;color:#555;font-size:12.5px;line-height:1.6}
+.ct-at{text-align:center;margin:0 0 16px}
+.ct section{margin:0 0 12px}
+.ct h2{font-size:14.5px;margin:0 0 3px}
+.ct h2 .tr{font-weight:600}
+.ct p{margin:0 0 3px}
+.ct u{text-decoration:none;border-bottom:1px dotted #888;padding:0 2px;font-weight:600}
+.ct-sign{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:26px}
+.ct-sign div{break-inside:avoid}
+.ct-sign b{display:block;font-size:13px}.ct-sign small{display:block;color:#555;font-size:11.5px}
+.ct-sign .sgl{display:block;border-bottom:1px solid #333;height:46px}
+.ct-sign .nm{display:block;font-size:11.5px;color:#555;margin-top:4px}
+.ct-foot{margin-top:26px;padding-top:10px;border-top:1px solid #ddd;font-size:10.5px;color:#666}
+#printDoc{display:none}
+@media print{
+@page{size:A4;margin:14mm 14mm 16mm}
+html,body{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+body>*:not(#printDoc){display:none!important}
+#printDoc{display:block!important}
+#printDoc .ct{border:0;padding:0;max-width:none;font-size:12.5px}
+#printDoc .ct section{break-inside:avoid}
+}
+@media(max-width:560px){.frm{grid-template-columns:1fr}.ct{padding:22px 16px}.ct-sign{gap:18px 16px}}
 /* app bar for phones */
 :root{--bn:0px}
 .bnav{display:none}
@@ -456,6 +537,8 @@ body.v-map .lhead{border-bottom-color:transparent}
 .x{top:14px}
 @keyframes sheetUp{from{transform:translateY(30%);opacity:.5}to{transform:none;opacity:1}}
 .mdet{background:var(--bg)}
+.docs{background:var(--bg)}
+.dw{max-width:none}
 }
 @media(max-width:340px){.logo b{display:none}}
 @media(max-width:420px){.it{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 14px}.th{width:104px;height:80px}.pr{font-size:17px}}
@@ -473,6 +556,7 @@ body.v-map .lhead{border-bottom-color:transparent}
   <div class="hr">
     <select class="mini langSel" aria-label="Language"></select>
     <select class="mini curSel" aria-label="Currency"></select>
+    <button class="hb" id="docsBtn" type="button" data-docs="check"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span class="lbl" data-i="nav_guide"></span></button>
     <button class="hb" id="savedBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl" data-i="saved"></span><em id="savedN">0</em></button>
     <button class="hb" id="loginBtn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl" id="loginLbl"></span></button>
     <button class="pb" id="postBtn" type="button"><span class="pl" data-i="post"></span><span class="ps" data-i="post_s"></span></button>
@@ -513,7 +597,7 @@ body.v-map .lhead{border-bottom-color:transparent}
 <button class="mfab" id="mkFab" type="button" data-mksell><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i="mk_sell"></span></button>
 <nav class="bnav" id="bnav" aria-label="App">
   <button type="button" data-bn="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span data-i="nav_home"></span></button>
-  <button type="button" data-bn="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i="nav_search"></span></button>
+  <button type="button" data-bn="docs"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span data-i="nav_docs"></span></button>
   <button type="button" data-bn="post" class="bp"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span data-i="post_s"></span></button>
   <button type="button" data-bn="saved"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-i="saved"></span><em id="bnSaved"></em></button>
   <button type="button" data-bn="my"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i="nav_my"></span></button>
@@ -525,6 +609,7 @@ body.v-map .lhead{border-bottom-color:transparent}
 <div class="toast" id="toast" role="status"></div>
 <script src="qrcode.min.js"></script>
 <script src="i18n.js"></script>
+<script src="docs.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
