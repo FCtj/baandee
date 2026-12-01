@@ -32,14 +32,14 @@ const S = {
   tab: SECS.includes(kept.tab) ? kept.tab : 'agent', q: '', sort: 'new', shown: 30, sel: null, hover: null,
   f: {}, listings: [], pending: [], apps: kept.apps || [{ id: 'a1', role: 'agent', name: 'Chanthala P.', company: 'Nongbone Property', phone: '+856 20 5555 0177', city: 'vte', status: 'pending' }],
   codes: Object.assign({ RVBK7Q2M: { name: 'Riverbank Realty', role: 'agent', phone: '+856 20 5555 0111' }, LNTN4H8P: { name: 'Lantern House', role: 'owner', phone: '+856 20 5555 0140' } }, kept.codes || {}),
-  user: kept.user || null, admin: false, adminTab: 'listings', filtered: [], inView: [], view: null, postType: null, files: [], pick: null
+  user: kept.user || null, mk: Object.assign({ city: 'vte', di: -1, hideSold: false, map: false }, kept.mk || {}), mkShown: 40, mkSel: null, admin: false, adminTab: 'listings', filtered: [], inView: [], view: null, postType: null, files: [], pick: null
 };
 const blankF = () => ({ sub: 'all', price: '', rooms: 0, area: '', cond: '', cat: 'all' });
 for (const s of SECS) S.f[s] = blankF();
 const strip = l => { const c = Object.assign({}, l); delete c.photos; return c; };
 function persist() {
   const v = MV && MV.city ? [MV.city, Math.round(MV.cx), Math.round(MV.cy), +MV.mpp.toFixed(2)] : kept.view;
-  store.set({ lang: S.lang, cur: S.cur, saved: [...S.saved], tab: S.tab, view: v, pending: S.pending.map(strip), apps: S.apps, codes: S.codes, user: S.user, added: S.listings.filter(l => l.added).map(strip) });
+  store.set({ lang: S.lang, cur: S.cur, saved: [...S.saved], tab: S.tab, view: v, mk: S.mk, pending: S.pending.map(strip), apps: S.apps, codes: S.codes, user: S.user, added: S.listings.filter(l => l.added).map(strip) });
 }
 
 /* ================= text ================= */
@@ -58,8 +58,8 @@ function conv(price, cur) {
   return [v, S.cur];
 }
 const unitTxt = l => l.unit && l.unit !== 'total' ? t('u_' + l.unit) : '';
-function priceHTML(l, compact) { const [v, c] = conv(l.price, l.cur); const u = unitTxt(l); return `${SYM[c]}${esc(num(v, compact && v >= 1e7))}${u ? `<small>${esc(u)}</small>` : ''}`; }
-function pinPrice(l) { const [v, c] = conv(l.price, l.cur); return SYM[c] + num(v, v >= 1e4, 'en-US') + (l.unit === 'sqm' ? '/㎡' : ''); }
+function priceHTML(l, compact) { if (l.sec === 'market' && !l.price) return esc(t('free')); const [v, c] = conv(l.price, l.cur); const u = unitTxt(l); return `${SYM[c]}${esc(num(v, compact && v >= 1e7))}${u ? `<small>${esc(u)}</small>` : ''}`; }
+function pinPrice(l) { if (l.sec === 'market' && !l.price) return t('free'); const [v, c] = conv(l.price, l.cur); return SYM[c] + num(v, v >= 1e4, 'en-US') + (l.unit === 'sqm' ? '/㎡' : ''); }
 const usd = l => l.price / RATES[l.cur];
 const usdTotal = l => usd(l) * (l.unit === 'sqm' ? (l.area || 1) : 1);
 const ago = d => d ? t('ago', { d }) : t('today');
@@ -294,12 +294,21 @@ const ICONS = {
   stay: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.7"/>',
   owner: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
   market: '<path d="M5 7h14l-1 13H6z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
-  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'
 };
+/* item illustrations, 48px grid */
+const IICONS = {"car": "<path d=\"M5 31v-6l5-9.5h21L39 25l4 1.5V31z\"/><path d=\"M10 25h29M20 15.5V25\"/><circle class=\"f\" cx=\"14\" cy=\"31.5\" r=\"4.5\"/><circle class=\"f\" cx=\"34\" cy=\"31.5\" r=\"4.5\"/>", "pickup": "<path d=\"M4 31v-6.5l4-8.5h14v9h22v6z\"/><path d=\"M8 24.5h14\"/><circle class=\"f\" cx=\"13\" cy=\"31.5\" r=\"4.5\"/><circle class=\"f\" cx=\"36\" cy=\"31.5\" r=\"4.5\"/>", "moto": "<path d=\"M11 32h14l5-11h5\"/><path d=\"M32 21l-3-8h5\"/><path d=\"M16 26h10\"/><circle class=\"f\" cx=\"11\" cy=\"32\" r=\"5\"/><circle class=\"f\" cx=\"37\" cy=\"32\" r=\"5\"/>", "helmet": "<path d=\"M7 31a17 17 0 0 1 34 0v4H7z\"/><path d=\"M24 14v8M7 31h22a4 4 0 0 0 4-4v-3h8\"/>", "table": "<path d=\"M5 17h38v5H5z\"/><path d=\"M10 22v16M38 22v16M14 22v6h20v-6\"/>", "sofa": "<path d=\"M10 23v-6a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v6\"/><path d=\"M5 25a3.5 3.5 0 0 1 7 0v4h24v-4a3.5 3.5 0 0 1 7 0v9H5z\"/><path d=\"M9 34v4M39 34v4\"/>", "wardrobe": "<rect x=\"10\" y=\"6\" width=\"28\" height=\"34\" rx=\"2\"/><path d=\"M24 6v34M20 20v6M28 20v6M13 40v3M35 40v3\"/>", "desk": "<path d=\"M4 20h26v3H4zM7 23v15M27 23v15\"/><path d=\"M35 11v15h8M35 26v12M43 26v12\"/>", "cooker": "<path d=\"M9 19h30v15a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z\"/><path d=\"M7 19a17 9 0 0 1 34 0\"/><path d=\"M21 9h6\"/><circle cx=\"24\" cy=\"30\" r=\"3\"/>", "aircon": "<rect x=\"5\" y=\"11\" width=\"38\" height=\"15\" rx=\"3\"/><path d=\"M10 21h28M15 31l-2 5M24 31v6M33 31l2 5\"/>", "fridge": "<rect x=\"12\" y=\"4\" width=\"24\" height=\"40\" rx=\"3\"/><path d=\"M12 18h24M17 9v5M17 23v8\"/>", "washer": "<rect x=\"9\" y=\"5\" width=\"30\" height=\"38\" rx=\"3\"/><path d=\"M9 13h30M28 9h6\"/><circle cx=\"24\" cy=\"28\" r=\"9\"/><circle cx=\"15\" cy=\"9\" r=\"1\"/>", "fan": "<circle cx=\"24\" cy=\"17\" r=\"11\"/><path d=\"M24 17c-5-6 0-9 0-9M24 17c6-3 8 2 8 2M24 17c0 7-6 5-6 5\"/><path d=\"M24 28v12M15 42h18\"/>", "stove": "<rect x=\"5\" y=\"20\" width=\"38\" height=\"16\" rx=\"2\"/><circle cx=\"15\" cy=\"28\" r=\"4\"/><circle cx=\"33\" cy=\"28\" r=\"4\"/><path d=\"M11 20v-3M15 20v-4M19 20v-3M29 20v-3M33 20v-4M37 20v-3\"/>", "phone": "<rect x=\"14\" y=\"4\" width=\"20\" height=\"40\" rx=\"4\"/><path d=\"M21 8h6M22 39h4\"/>", "tablet": "<rect x=\"9\" y=\"5\" width=\"30\" height=\"38\" rx=\"3\"/><path d=\"M22 39h4\"/>", "laptop": "<rect x=\"10\" y=\"10\" width=\"28\" height=\"20\" rx=\"2\"/><path d=\"M4 36h40l-4-6H8z\"/>", "tv": "<rect x=\"5\" y=\"8\" width=\"38\" height=\"25\" rx=\"2\"/><path d=\"M17 40h14M24 33v7\"/>", "sinh": "<path d=\"M15 8h18l6 32H9z\"/><path d=\"M14 14h20M10.5 34h27M12 30l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2\"/>", "shoes": "<path d=\"M4 33v-8l10-1 7-8 4 2c0 4 3 7 7 8l10 2a3 3 0 0 1 2 3v2z\"/><path d=\"M4 33h40M17 21l3 3M20 18l3 3\"/>", "bag": "<path d=\"M8 18h32l-3 22H11z\"/><path d=\"M17 18a7 7 0 0 1 14 0M8 26h32\"/>", "stroller": "<path d=\"M6 12h5l5 17h20l4-13H14\"/><path d=\"M26 16c0-6 5-9 12-8v8\"/><circle class=\"f\" cx=\"18\" cy=\"35\" r=\"3.5\"/><circle class=\"f\" cx=\"33\" cy=\"35\" r=\"3.5\"/>", "carseat": "<path d=\"M15 6h14l3 20h6l-2 14H13L11 26z\"/><path d=\"M19 12l3 10 3-10M15 31h18\"/>", "toys": "<rect x=\"6\" y=\"26\" width=\"16\" height=\"12\" rx=\"1\"/><rect x=\"26\" y=\"26\" width=\"16\" height=\"12\" rx=\"1\"/><rect x=\"16\" y=\"12\" width=\"16\" height=\"12\" rx=\"1\"/><path d=\"M10 26v-3h4v3M30 26v-3h4v3M20 12V9h4v3\"/>", "bike": "<circle cx=\"12\" cy=\"31\" r=\"7\"/><circle cx=\"36\" cy=\"31\" r=\"7\"/><path d=\"M12 31l7-12h12l5 12M19 19l6 12H12M28 13h5l-2 6\"/>", "racket": "<ellipse cx=\"17\" cy=\"17\" rx=\"9\" ry=\"11\" transform=\"rotate(-40 17 17)\"/><path d=\"M23.5 24.5l14 14M11 13l12 8M13 9l10 14\"/>", "dumbbell": "<path d=\"M14 24h20M4 20v8M44 20v8\"/><rect x=\"7\" y=\"15\" width=\"7\" height=\"18\" rx=\"2\"/><rect x=\"34\" y=\"15\" width=\"7\" height=\"18\" rx=\"2\"/>", "ball": "<circle cx=\"24\" cy=\"24\" r=\"17\"/><path d=\"M24 15l7 5-3 8h-8l-3-8z\"/><path d=\"M24 15V7M31 20l7-3M28 28l5 7M20 28l-5 7M17 20l-7-3\"/>", "guitar": "<circle cx=\"18\" cy=\"31\" r=\"9\"/><circle cx=\"25\" cy=\"23\" r=\"6\"/><path d=\"M27 21l12-12M35 6l6 6\"/><circle cx=\"19\" cy=\"30\" r=\"2\"/>", "books": "<path d=\"M8 9h10v31H8zM18 12h9v28h-9zM28 12l8-2 7 28-8 2z\"/><path d=\"M11 15h4M21 17h3\"/>", "camera": "<rect x=\"5\" y=\"14\" width=\"38\" height=\"25\" rx=\"3\"/><path d=\"M16 14l3-5h10l3 5M36 19h3\"/><circle cx=\"24\" cy=\"26\" r=\"7\"/>", "carrier": "<rect x=\"7\" y=\"16\" width=\"34\" height=\"23\" rx=\"4\"/><path d=\"M18 10h12M20 10v6M28 10v6M14 22v11M20 22v11M26 22v11M32 22v11\"/>", "tank": "<rect x=\"5\" y=\"12\" width=\"38\" height=\"26\" rx=\"2\"/><path d=\"M5 18h38M14 30c3-3 7-3 9 0-2 3-6 3-9 0zM23 30l3-2v4zM33 26v-2M36 31v-2\"/>", "bottles": "<path d=\"M11 18h9v20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2zM13 11h5v7h-5z\"/><path d=\"M26 22h13v16a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2zM29 15h7v7h-7z\"/>", "perfume": "<rect x=\"11\" y=\"18\" width=\"26\" height=\"23\" rx=\"5\"/><path d=\"M19 12h10v6H19zM22 7h4v5h-4zM17 28h14\"/>", "plant": "<path d=\"M14 30h20l-3 12H17z\"/><path d=\"M24 30V16M24 22c-7 0-10-5-10-10 6 0 10 4 10 10zM24 18c0-6 4-10 10-10 0 6-4 10-10 10z\"/>", "boxes": "<path d=\"M5 24h18v15H5zM25 24h18v15H25zM15 9h18v15H15z\"/><path d=\"M11 24v5h6v-5M31 24v5h6v-5M21 9v5h6V9\"/>"};
+function itemSVG(l) { const k = l.item && ITEMS[l.item] ? ITEMS[l.item][1] : ''; return IICONS[k] ? `<svg viewBox="0 0 48 48" aria-hidden="true">${IICONS[k]}</svg>` : `<svg viewBox="0 0 24 24" class="s24" aria-hidden="true">${ICONS[l.sub] || ICONS.other}</svg>`; }
+const mkThumb = l => l.photos && l.photos.length ? `<img src="${esc(l.photos[0])}" alt="">` : itemSVG(l);
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.other}</svg>`;
 function thumbHTML(l, W = 128, H = 96) {
   if (l.photos && l.photos.length) return `<img src="${esc(l.photos[0])}" alt=""><span class="n">${l.photos.length}</span>`;
-  if (l.sec === 'market') return `<div class="ic">${icon(l.sub)}</div>`;
+  if (l.sec === 'market') return `<div class="ic tint c-${esc(l.sub)}">${itemSVG(l)}</div>`;
   return `<img data-snap="${esc(l.id)}" alt="">`;
 }
 
@@ -359,19 +368,24 @@ function genStay(i, r) {
   const cur = pickCur(r, city, [['LAK', .45], ['USD', .4], ['THB', .15]]);
   return mk('stay', i, r, Object.assign(pl, { kind, hname, room, sub: kind === 'guest' ? 'other' : kind, beds, baths: 1, price: nice(usdv, cur), cur, unit, area: 0, ft: pick(r, FTS[kind === 'guest' ? 'guest' : kind === 'hotel' ? 'hotel' : kind]), verified: true, seller: { name: hname, role: 'owner', phone: phone(140 + (i * 7) % HOTELS.length) } }));
 }
-const IPR = { vios: [9500, 15000], ranger: [15000, 24000], click: [650, 950], table: [180, 380], sofa: [120, 320], aircon: [180, 320], fridge: [220, 450], iphone: [450, 700], macbook: [380, 650], sinh: [70, 220], stroller: [40, 120], kbike: [25, 60], racket: [15, 45], mtb: [90, 260], guitar: [50, 140], books: [12, 35], carrier: [10, 30], skin: [25, 70], boxes: [6, 15] };
+const IPR = { cooker: [15, 40], washer: [80, 180], fan: [12, 30], stove: [20, 50], galaxy: [180, 300], ipad: [150, 260], tv: [120, 260], wardrobe: [60, 180], desk: [40, 110], helmet: [15, 45], sneakers: [25, 70], bag: [15, 60], carseat: [35, 90], lego: [20, 70], dumbbell: [20, 45], football: [5, 15], camera: [280, 420], tank: [20, 60], perfume: [25, 80], plants: [3, 15], vios: [9500, 15000], ranger: [15000, 24000], click: [650, 950], table: [180, 380], sofa: [120, 320], aircon: [180, 320], fridge: [220, 450], iphone: [450, 700], macbook: [380, 650], sinh: [70, 220], stroller: [40, 120], kbike: [25, 60], racket: [15, 45], mtb: [90, 260], guitar: [50, 140], books: [12, 35], carrier: [10, 30], skin: [25, 70], boxes: [6, 15] };
+const FREEABLE = new Set(['boxes', 'books', 'carrier', 'plants', 'football', 'fan']);
 function genMarket(i, r) {
   const city = wpick(r, [['vte', 80], ['lpb', 7], ['pkz', 6], ['svk', 5], ['vv', 2]]);
-  const pl = placeIn(r, city), keys = Object.keys(ITEMS), item = keys[(i * 5 + Math.floor(r() * 3)) % keys.length];
+  const pl = placeIn(r, city), keys = Object.keys(ITEMS), item = keys[(i * 7 + Math.floor(r() * 5)) % keys.length];
   const cur = wpick(r, [['LAK', .7], ['USD', .2], ['THB', .1]]);
-  return mk('market', i, r, Object.assign(pl, { kind: 'item', item, sub: ITEMS[item][0], price: nice(between(r, ...IPR[item]), cur), cur, unit: 'total', cond: wpick(r, [['new', 2], ['like', 4], ['used', 6]]), featured: r() < .08, verified: false, seller: { name: PEOPLE[(i * 3) % PEOPLE.length], role: 'person', phone: phone(121 + (i * 3) % PEOPLE.length) } }));
+  const free = FREEABLE.has(item) && r() < .4, price = free ? 0 : nice(between(r, ...IPR[item]), cur);
+  const days = Math.floor(r() ** 2.3 * 24), hr = Math.floor(r() * 23), mn = 1 + Math.floor(r() * 58);
+  const likes = Math.floor(r() ** 1.8 * 28), views = likes * 7 + 12 + Math.floor(r() * 90);
+  const st = wpick(r, [['sale', 80], ['reserved', 10], ['sold', 10]]), nego = !free && r() < .45, si = (i * 3 + Math.floor(r() * 2)) % PEOPLE.length;
+  return mk('market', i, r, Object.assign(pl, { kind: 'item', item, sub: ITEMS[item][0], price, cur, unit: 'total', cond: wpick(r, [['new', 2], ['like', 4], ['used', 6]]), featured: false, verified: false, days, hr, mn, likes, views, st, nego, seller: { name: PEOPLE[si], role: 'person', phone: phone(121 + si) } }));
 }
 function buildSamples() {
   const out = [];
   for (let i = 0; i < 72; i++) out.push(genProperty('agent', i, rng(1000 + i)));
   for (let i = 0; i < 40; i++) out.push(genStay(i, rng(2000 + i)));
   for (let i = 0; i < 36; i++) out.push(genProperty('owner', i, rng(3000 + i)));
-  for (let i = 0; i < 50; i++) out.push(genMarket(i, rng(4000 + i)));
+  for (let i = 0; i < 96; i++) out.push(genMarket(i, rng(4000 + i)));
   return out;
 }
 
@@ -396,7 +410,7 @@ function passes(l) {
   if (S.q && !searchText(l).includes(S.q.toLowerCase())) return false;
   return true;
 }
-function applyFilters() { S.filtered = S.listings.filter(l => l.status === 'live' && l.sec === S.tab && passes(l)); S.pinDirty = true; MV && MV.req(); updateList(); renderCities(); }
+function applyFilters() { S.filtered = S.listings.filter(l => l.status === 'live' && l.sec === S.tab && passes(l)); S.pinDirty = true; MV && MV.req(); updateList(); renderCities(); S.mkShown = 40; renderFeed(); }
 
 function setCredit() { const el = $('#credit'); if (!el) return; const open = S.creditOpen; el.innerHTML = (TILES.ok !== false ? `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>` : `<span>BaanDee</span>`) + `<button type="button" class="cinfo" data-credit aria-expanded="${!!open}" aria-label="${esc(t('map_info'))}">i</button>` + (open ? `<span class="cmore">${esc(t('map_note') + ' · ' + t('approx'))}</span>` : ''); }
 /* ================= header, tabs, filter bar ================= */
@@ -408,17 +422,18 @@ function renderStatic() {
   for (const s of $$('.curSel')) s.innerHTML = [['orig', t('cur_orig')], ['LAK', '₭ LAK'], ['USD', '$ USD'], ['THB', '฿ THB']].map(([k, n]) => `<option value="${k}"${k === S.cur ? ' selected' : ''}>${esc(n)}</option>`).join('');
   $('#tabs').innerHTML = SECS.map(s => `<button type="button" role="tab" data-tabsec="${s}" aria-selected="${S.tab === s}">${esc(t('nav_' + s))}</button>`).join('');
   $('#loginLbl').textContent = S.user ? S.user.name : t('login');
-  $('#savedN').textContent = S.saved.size;
+  $('#savedN').textContent = S.saved.size; $('#bnSaved').textContent = S.saved.size || '';
   $('#sortSel').innerHTML = ['new', 'low', 'high'].map(k => `<option value="${k}"${S.sort === k ? ' selected' : ''}>${esc(t('sort_' + k))}</option>`).join('');
   setCredit();
   const lg = S.tab === 'stay' ? [['stay', t('nav_stay')]] : S.tab === 'market' ? [['market', t('nav_market')]] : [['sale', t('sale')], ['rent', t('rent')], ['land', t('land')]];
   $('#legend').innerHTML = lg.map(([k, n]) => `<span><i style="background:var(--c-${k})"></i>${esc(n)}</span>`).join('');
-  renderFbar();
+  renderFbar(); renderFeed();
 }
 function sel(id, opts, val, on) { return `<select class="fs${on ? ' on' : ''}" data-f="${id}" aria-label="${id}">${opts}</select>`; }
 const o = (v, label, cur) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label)}</option>`;
 function renderFbar() {
   const s = S.tab, f = S.f[s]; let h = '';
+  if (s === 'market') h += `<button type="button" class="fs on" data-mkfeed>${icon('list')}${esc(t('mk_feed'))}</button>`;
   const subs = { agent: ['all', 'sale', 'rent', 'land'], owner: ['all', 'sale', 'rent'], stay: ['all', 'hotel', 'apartment', 'condo', 'other'] }[s];
   if (subs) h += `<div class="seg" role="group">${subs.map(k => `<button type="button" data-sub="${k}" aria-pressed="${f.sub === k}">${esc(k === 'all' ? t('all') : t(k))}</button>`).join('')}</div>`;
   if (s === 'market') h += sel('cat', o('all', t('cat_any'), f.cat) + ['vehicle', 'furniture', 'appliance', 'electronics', 'fashion', 'kids', 'sports', 'hobby', 'pets', 'beauty', 'other'].map(k => o(k, t('m_' + k), f.cat)).join(''), f.cat, f.cat !== 'all');
@@ -530,6 +545,7 @@ function rows(l) {
 }
 function openDetail(id, center) {
   const l = find(id); if (!l) return;
+  if (l.sec === 'market') return openMk(id);
   S.sel = id; S.pinDirty = true;
   if (MV && l.status === 'live' && l.city !== MV.city) MV.setCity(l.city, [l.x, l.y, 3]);
   else if (MV && center !== false) { const x = MV.sx(l.x), y = MV.sy(l.y), pad = 60; if (x < pad || x > MV.W - pad || y < pad || y > MV.H - pad) { MV.cx = l.x; MV.cy = l.y; MV.clamp(); MV.changed(); } }
@@ -544,10 +560,10 @@ function openDetail(id, center) {
 <div class="ds"><div class="dprice"><span class="dl k-${kindKey(l)}">${esc(dealLabel(l))}</span><span class="pr">${priceHTML(l)}</span>${l.status === 'pending' ? `<span class="tagf">${esc(t('pending'))}</span>` : ''}</div><div class="dttl">${esc(ti)}</div><div class="dloc">${esc(where(l))}</div><div class="facts">${facts(l)}</div></div>
 <div class="ds"><h3>${esc(t('info'))}</h3><table class="tbl">${rows(l)}</table></div>
 <div class="ds"><h3>${esc(t('desc'))}</h3><p style="margin:0">${esc(desc(l))}</p></div>
-<div class="ds"><h3>${esc(t('by'))}</h3><div class="who"><div class="av">${esc(l.seller.name.slice(0, 1))}</div><div><b>${esc(l.seller.name)}</b><small>${esc(t('r_' + l.seller.role))}${l.verified ? ' · ' + esc(t('verified')) : ''}</small></div></div>
-<div class="ctas"><a class="wa" href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a><a class="ln" href="https://line.me/R/msg/text/?${encodeURIComponent(ti + ' ' + url)}" target="_blank" rel="noopener">LINE</a><span class="tel">${esc(t('call'))} ${esc(l.seller.phone)}</span></div></div>
+<div class="ds"><h3>${esc(t('by'))}</h3><div class="who"><div class="av">${esc(l.seller.name.slice(0, 1))}</div><div><b>${esc(l.seller.name)}</b><small>${esc(t('r_' + l.seller.role))}${l.verified ? ' · ' + esc(t('verified')) : ''}</small></div></div></div>
 <div class="ds"><h3>${esc(t('share'))}</h3><div class="share"><div class="qr">${qrSVG(url)}</div><div><p class="note" style="margin:0">${esc(t('qr_note'))}</p><div class="url">${esc(url)}</div><button type="button" class="btn2" data-copy="${esc(url)}">${esc(t('copy'))}</button></div></div></div>
-${near.length ? `<div class="ds near"><h3>${esc(t('nearby'))}</h3>${near.map(x => card(x)).join('')}</div>` : ''}`;
+${near.length ? `<div class="ds near"><h3>${esc(t('nearby'))}</h3>${near.map(x => card(x)).join('')}</div>` : ''}
+<div class="dbar"><button type="button" class="mhrt" data-heart="${esc(l.id)}" aria-pressed="${sv}" aria-label="${esc(t(sv ? 'unsave' : 'save'))}">${icon('heart')}</button><span class="vr"></span><div class="mbp"><b>${priceHTML(l)}</b><small>${esc(dealLabel(l))}</small></div><div class="mcta"><div class="mcon" hidden><a class="wa" href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a><a class="ln" href="https://line.me/R/msg/text/?${encodeURIComponent(ti + ' ' + url)}" target="_blank" rel="noopener">LINE</a><a class="tl" href="tel:+${digits}">${esc(t('call'))} ${esc(l.seller.phone)}</a></div><button type="button" class="mcbtn" data-mkcon aria-expanded="false">${esc(t('contact'))}</button></div></div>`;
   d.hidden = false; d.scrollTop = 0; fillSnaps(d);
   if (S.dmv) { S.dmv.destroy(); S.dmv = null; }
   const dm = $('#dmap'); if (dm) { S.dmv = new MapView(dm, dm.querySelector('canvas'), { tiles: true, static: true, districts: false, marker: { x: l.x, y: l.y, col: pinCol(l) } }); S.dmv.setCity(l.city, [l.x, l.y + 40, 1.6]); }
@@ -563,18 +579,19 @@ function openModal(html, small) {
   ov.hidden = false; ov.scrollTop = 0;
   const f = p.querySelector('input:not([type=file]),select,textarea,.opt'); if (f) f.focus({ preventScroll: true });
 }
-function closeModal() { $('#ov').hidden = true; S.view = null; if (S.pick) { S.pick.destroy(); S.pick = null; } if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+function closeModal() { $('#ov').hidden = true; S.view = null; setBn($('#drawer').classList.contains('open') ? 'saved' : 'home'); if (S.pick) { S.pick.destroy(); S.pick = null; } if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
 let toastT; function toast(m) { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3200); }
 function openSaved() {
   const d = $('#drawer'), items = [...S.saved].map(find).filter(Boolean);
   d.innerHTML = `<div class="dtop"><h2>${esc(t('saved_t'))} ${items.length}</h2><button type="button" class="x" style="position:static" data-closedrawer aria-label="${esc(t('close'))}">×</button></div>` + (items.length ? items.map(l => card(l)).join('') : `<p class="empty">${esc(t('saved_e'))}</p>`);
-  d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); fillSnaps(d);
+  d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); fillSnaps(d); setBn('saved');
 }
-function closeSaved() { const d = $('#drawer'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }
+function closeSaved() { const d = $('#drawer'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); setBn('home'); }
 function toggleSave(id) {
   S.saved.has(id) ? S.saved.delete(id) : S.saved.add(id); persist(); $('#savedN').textContent = S.saved.size;
   for (const b of $$(`[data-heart="${CSS.escape(id)}"]`)) { const on = S.saved.has(id); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', t(on ? 'unsave' : 'save')); }
   if ($('#drawer').classList.contains('open')) openSaved();
+  $('#bnSaved').textContent = S.saved.size || ''; if (feedMode()) renderFeedKeep();
 }
 
 /* ================= posting with a location picker ================= */
@@ -593,7 +610,7 @@ function openForm(type) {
   const u = S.user && ((type === 'agent' && S.user.role === 'agent') || (type === 'stay' && S.user.role === 'owner')) ? S.user : null;
   const kinds = type === 'agent' ? ['house', 'villa', 'townhouse', 'shophouse', 'land', 'condo', 'apartment'] : type === 'owner' ? ['house', 'villa', 'townhouse', 'shophouse', 'land', 'condo'] : ['hotel', 'apartment', 'condo', 'guest'];
   const kl = k => t(T['k_' + k] ? 'k_' + k : k);
-  const city0 = MV ? MV.city : 'vte';
+  const city0 = feedMode() ? S.mk.city : MV ? MV.city : 'vte';
   let f = '';
   if (type === 'market') { f += fld('fCat', t('f_cat'), `<select id="fCat">${['vehicle', 'furniture', 'appliance', 'electronics', 'fashion', 'kids', 'sports', 'hobby', 'pets', 'beauty', 'other'].map(k => o(k, t('m_' + k))).join('')}</select>`, true); f += fld('fCond', t('cond'), `<select id="fCond">${['new', 'like', 'used'].map(k => o(k, cap(t('c_' + k)), 'used')).join('')}</select>`); }
   else { f += fld('fKind', t('f_kind'), `<select id="fKind">${kinds.map(k => o(k, kl(k))).join('')}</select>`, true); f += type === 'stay' ? fld('fUnit', t('f_unit'), `<select id="fUnit">${o('night', t('u_night'))}${o('month', t('u_month'))}</select>`) : fld('fDeal', t('f_deal'), `<select id="fDeal">${o('sale', t('sale'))}${o('rent', t('rent'))}</select>`); }
@@ -685,10 +702,26 @@ function searchPlace(q) {
 
 /* ================= events ================= */
 document.addEventListener('click', e => {
-  const tg = e.target.closest('button,a,[data-open],.it,[data-id]'); if (!tg) { if (e.target.id === 'ov') closeModal(); if (!e.target.closest('#menu,#menuBtn')) $('#menu').hidden = true; return; }
+  if (!e.target.closest('.mcta')) for (const p of $$('.mcon:not([hidden])')) p.hidden = true;
+  const tg = e.target.closest('button,a,[data-open],.it,[data-id],[data-mk]'); if (!tg) { if (e.target.id === 'ov') closeModal(); if (e.target.id === 'mdet') closeMk(); if (!e.target.closest('#menu,#menuBtn')) $('#menu').hidden = true; return; }
   const d = tg.dataset;
   if (!tg.closest('#menu') && tg.id !== 'menuBtn') $('#menu').hidden = true;
   if (d.heart) { e.stopPropagation(); return toggleSave(d.heart); }
+  if (d.bn) return bottomNav(d.bn);
+  if (d.mk) { closeSaved(); closeModal(); return openMk(d.mk); }
+  if ('mkclose' in d) return closeMk();
+  if ('mkarea' in d) return openArea();
+  if (d.mkcity) { S.mk.city = d.mkcity; S.mk.di = -1; persist(); S.mkShown = 40; renderFeed(); $('#mkt').scrollTop = 0; return openArea(); }
+  if (d.mkdi) { S.mk.di = +d.mkdi; persist(); closeModal(); S.mkShown = 40; renderFeed(); $('#mkt').scrollTop = 0; return; }
+  if ('mkall' in d) { S.mk.di = -1; persist(); return renderFeed(); }
+  if (d.mkcat) { S.f.market.cat = d.mkcat; renderFbar(); applyFilters(); $('#mkt').scrollTop = 0; return; }
+  if ('mkmore' in d) { S.mkShown += 40; return renderFeedKeep(); }
+  if ('mkmap' in d) { S.mk.map = true; persist(); setMode(); if (MV && MV.city !== S.mk.city) MV.setCity(S.mk.city); return; }
+  if ('mkfeed' in d) { S.mk.map = false; persist(); closeDetail(); setMode(); return renderFeed(); }
+  if ('mksell' in d) return choosePost('market');
+  if ('mylogin' in d) { S.postType = null; return openLogin(null); }
+  if ('openadmin' in d) return openAdmin();
+  if ('mkcon' in d) { const p = tg.parentNode.querySelector('.mcon'); p.hidden = !p.hidden; tg.setAttribute('aria-expanded', !p.hidden); return; }
   if ('close' in d) return closeModal();
   if ('closedrawer' in d) return closeSaved();
   if ('closedetail' in d) return closeDetail();
@@ -698,7 +731,7 @@ document.addEventListener('click', e => {
   if (d.clu) { const [x, y] = d.clu.split(',').map(Number); return MV.zoomAt(.35, x, y); }
   if (d.dist) { const g = GEO[MV.city].d[+d.dist]; return MV.fit(g.box, 1); }
   if (d.city) { closeDetail(); return MV.setCity(d.city); }
-  if (d.tabsec) { S.tab = d.tabsec; S.sel = null; closeDetail(); renderStatic(); applyFilters(); persist(); return; }
+  if (d.tabsec) { S.tab = d.tabsec; S.sel = null; if (S.tab === 'market') S.mk.map = false; closeDetail(); closeMk(); renderStatic(); applyFilters(); setMode(); persist(); return; }
   if (d.sub) { S.f[S.tab].sub = d.sub; renderFbar(); return applyFilters(); }
   if ('reset' in d) { S.f[S.tab] = blankF(); S.q = ''; $('#q').value = ''; renderFbar(); return applyFilters(); }
   if ('clearq' in d) { S.q = ''; $('#q').value = ''; renderFbar(); return applyFilters(); }
@@ -718,13 +751,14 @@ document.addEventListener('click', e => {
   if (d.appreject) { S.apps = S.apps.filter(a => a.id !== d.appreject); persist(); return openAdmin(); }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (!$('#ov').hidden) closeModal(); else if ($('#drawer').classList.contains('open')) closeSaved(); else if (!$('#detail').hidden) closeDetail(); $('#menu').hidden = true; }
+  if (e.key === 'Escape') { if (!$('#ov').hidden) closeModal(); else if (!$('#mdet').hidden) closeMk(); else if ($('#drawer').classList.contains('open')) closeSaved(); else if (!$('#detail').hidden) closeDetail(); $('#menu').hidden = true; }
   if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('it')) openDetail(e.target.dataset.id);
+  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.mk) openMk(e.target.dataset.mk);
 });
 document.addEventListener('mouseover', e => { const it = e.target.closest && e.target.closest('#cards .it'); const id = it ? it.dataset.id : null; if (id !== S.hover) { S.hover = id; S.pinDirty = true; MV && MV.req(); } });
 document.addEventListener('submit', e => {
   e.preventDefault(); const id = e.target.id;
-  if (id === 'searchForm') { const q = $('#q').value.trim(); closeDetail(); if (!q) { S.q = ''; renderFbar(); return applyFilters(); } if (searchPlace(q)) { S.q = ''; $('#q').blur(); renderFbar(); return applyFilters(); } S.q = q; renderFbar(); applyFilters(); const hit = S.filtered.filter(l => l.city === MV.city); if (hit.length && !S.inView.length) { const b = [Infinity, Infinity, -Infinity, -Infinity]; for (const l of hit) { b[0] = Math.min(b[0], l.x); b[1] = Math.min(b[1], l.y); b[2] = Math.max(b[2], l.x); b[3] = Math.max(b[3], l.y); } MV.fit([b[0] - 600, b[1] - 600, b[2] + 600, b[3] + 600], 1); } return; }
+  if (id === 'searchForm') { const q = $('#q').value.trim(); closeDetail(); if (feedMode()) { closeMk(); $('#q').blur(); S.q = q; renderFbar(); return applyFilters(); } if (!q) { S.q = ''; renderFbar(); return applyFilters(); } if (searchPlace(q)) { S.q = ''; $('#q').blur(); renderFbar(); return applyFilters(); } S.q = q; renderFbar(); applyFilters(); const hit = S.filtered.filter(l => l.city === MV.city); if (hit.length && !S.inView.length) { const b = [Infinity, Infinity, -Infinity, -Infinity]; for (const l of hit) { b[0] = Math.min(b[0], l.x); b[1] = Math.min(b[1], l.y); b[2] = Math.max(b[2], l.x); b[3] = Math.max(b[3], l.y); } MV.fit([b[0] - 600, b[1] - 600, b[2] + 600, b[3] + 600], 1); } return; }
   if (id === 'postForm') return submitPost();
   if (id === 'loginForm') return submitLogin();
   if (id === 'applyForm') return submitApply();
@@ -732,10 +766,11 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
-  if (el.classList.contains('langSel')) { S.lang = el.value; persist(); THUMBS.clear(); renderStatic(); renderCities(); updateList(); S.pinDirty = true; MV.req(); if (!$('#detail').hidden && S.sel) openDetail(S.sel, false); if (!$('#ov').hidden && S.view) S.view(); return; }
-  if (el.classList.contains('curSel')) { S.cur = el.value; persist(); renderStatic(); updateList(); S.pinDirty = true; MV.req(); if (!$('#detail').hidden && S.sel) openDetail(S.sel, false); return; }
+  if (el.classList.contains('langSel')) { S.lang = el.value; persist(); THUMBS.clear(); renderStatic(); renderCities(); updateList(); S.pinDirty = true; MV.req(); if (S.mkSel) openMk(S.mkSel); if (!$('#detail').hidden && S.sel) openDetail(S.sel, false); if (!$('#ov').hidden && S.view) S.view(); return; }
+  if (el.classList.contains('curSel')) { S.cur = el.value; persist(); renderStatic(); updateList(); S.pinDirty = true; MV.req(); if (S.mkSel) openMk(S.mkSel); if (!$('#detail').hidden && S.sel) openDetail(S.sel, false); return; }
   if (el.dataset && el.dataset.f) { const k = el.dataset.f; S.f[S.tab][k] = k === 'rooms' ? +el.value : el.value; renderFbar(); return applyFilters(); }
-  if (el.id === 'sortSel') { S.sort = el.value; return updateList(); }
+  if (el.id === 'sortSel' || el.id === 'mkSort') { S.sort = el.value; updateList(); return renderFeedKeep(); }
+  if (el.id === 'mkHide') { S.mk.hideSold = el.checked; persist(); return renderFeedKeep(); }
   if (el.id === 'fCity' && S.pick) { S.picked = null; $('#pickInfo').textContent = t('pick_loc'); S.pick.setCity(el.value); return; }
   if (el.id === 'fPhotos') { S.files = [...el.files].filter(f => f.type.startsWith('image/')).slice(0, 6); $('#fPrev').innerHTML = S.files.map(f => `<img src="${esc(URL.createObjectURL(f))}" alt="">`).join('') + `<span class="note" style="margin:0;align-self:center">${esc(t('uploaded', { n: S.files.length }))}</span>`; }
 });
@@ -744,7 +779,7 @@ $('#loginBtn').addEventListener('click', () => { S.postType = null; openLogin(nu
 $('#postBtn').addEventListener('click', openPost);
 $('#adminBtn').addEventListener('click', openAdmin);
 $('#menuBtn').addEventListener('click', e => { e.stopPropagation(); const m = $('#menu'); m.hidden = !m.hidden; $('#menuBtn').setAttribute('aria-expanded', !m.hidden); });
-$('#home').addEventListener('click', e => { e.preventDefault(); closeDetail(); MV.setCity('vte'); });
+$('#home').addEventListener('click', e => { e.preventDefault(); goHome(); });
 function showNearby() {
   let pool = S.filtered.filter(l => l.city === MV.city);
   if (!pool.length) { const cnt = {}; for (const l of S.filtered) cnt[l.city] = (cnt[l.city] || 0) + 1; const best = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]; if (!best) return; MV.setCity(best); return; }
@@ -761,12 +796,122 @@ const reTheme = () => { readColours(); MV && MV.req(); S.pinDirty = true; update
 try { darkMQ.addEventListener('change', reTheme); } catch (e) { }
 new MutationObserver(reTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+/* ================= second-hand feed ================= */
+const MKCATS = ['vehicle', 'furniture', 'appliance', 'electronics', 'fashion', 'kids', 'sports', 'hobby', 'pets', 'beauty', 'other'];
+const feedMode = () => S.tab === 'market' && !S.mk.map;
+const ageMin = l => (l.days || 0) * 1440 + (l.hr || 0) * 60 + (l.mn || 0);
+function ageTxt(l) { const d = l.days || 0; if (!d) return l.hr ? t('t_hr', { n: l.hr }) : t('t_min', { n: l.mn || 1 }); if (d === 1) return t('t_yday'); if (d < 7) return t('t_day', { n: d }); return t('t_wk', { n: Math.floor(d / 7) }); }
+const spot = l => vname(l) || dname(l.city, l.di) || place(l.city);
+const mkPrice = l => l.price ? priceHTML(l, true) : esc(t('free'));
+const stBadge = l => l.st && l.st !== 'sale' ? `<span class="mst ${esc(l.st)}">${esc(t('st_' + l.st))}</span>` : '';
+const likesOf = l => (l.likes || 0) + (S.saved.has(l.id) ? 1 : 0);
+function sellerStats(name) { let h = 7; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return { sold: 2 + h % 47, mo: 1 + (h >>> 6) % 36 }; }
+function setMode() {
+  const on = feedMode(), was = document.body.classList.contains('v-mkt');
+  document.body.classList.toggle('v-mkt', on);
+  if (!on && was && MV) { MV.resize(); S.pinDirty = true; MV.req(); updateList(); }
+}
+function feedItems() {
+  const m = S.mk, so = S.sort;
+  const a = S.filtered.filter(l => l.city === m.city && (m.di < 0 || l.di === m.di) && (!m.hideSold || l.st !== 'sold'));
+  return a.sort(so === 'low' ? (x, y) => usdTotal(x) - usdTotal(y) : so === 'high' ? (x, y) => usdTotal(y) - usdTotal(x) : (x, y) => ageMin(x) - ageMin(y));
+}
+function mkCard(l) {
+  const lk = likesOf(l);
+  return `<article class="mi${l.st === 'sold' ? ' sold' : ''}" data-mk="${esc(l.id)}" tabindex="0">
+<div class="mth c-${esc(l.sub)}">${mkThumb(l)}</div>
+<div class="mb"><h3>${esc(title(l))}</h3><p class="mmeta">${esc(spot(l))} · ${esc(ageTxt(l))}</p><p class="mprice">${stBadge(l)}<span>${mkPrice(l)}</span></p></div>
+${lk ? `<div class="mcnt"><span>${icon('heart')}${lk}</span></div>` : ''}</article>`;
+}
+const mkMini = l => `<div class="mg${l.st === 'sold' ? ' sold' : ''}" data-mk="${esc(l.id)}" tabindex="0"><div class="mth c-${esc(l.sub)}">${mkThumb(l)}</div><h4>${esc(title(l))}</h4><b>${stBadge(l)}${mkPrice(l)}</b></div>`;
+function renderFeed() {
+  const host = $('#mkt'); if (!host || !feedMode()) return;
+  const m = S.mk, f = S.f.market, items = feedItems(), shown = items.slice(0, S.mkShown);
+  const cats = host.querySelector('.mcats'), sl = cats ? cats.scrollLeft : 0;
+  const area = m.di >= 0 ? dname(m.city, m.di) : t('mk_allcity', { c: place(m.city) });
+  const price = sel('price', o('', t('price_any'), f.price) + presetGroup('market').map(([md, rs, lab]) => `<optgroup label="${esc(t(lab))}">${rs.map(([x, y]) => o(`${md}:${x}:${y}`, presetLabel(x, y), f.price)).join('')}</optgroup>`).join(''), f.price, !!f.price);
+  const cond = sel('cond', o('', t('cond_any'), f.cond) + ['new', 'like', 'used'].map(k => o(k, cap(t('c_' + k)), f.cond)).join(''), f.cond, !!f.cond);
+  host.innerHTML = `<div class="mkw"><div class="mtop">
+<div class="mhd"><button type="button" class="marea" data-mkarea aria-haspopup="dialog"><span>${esc(area)}</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="mtools"><select id="mkSort" aria-label="Sort">${['new', 'low', 'high'].map(k => o(k, t('sort_' + k), S.sort)).join('')}</select><button type="button" class="btn2" data-mkmap><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>${esc(t('mk_map'))}</button></div></div>
+<div class="mcats" role="group">${['all', ...MKCATS].map(k => `<button type="button" data-mkcat="${k}" aria-pressed="${f.cat === k}">${k === 'all' ? '' : icon(k)}${esc(k === 'all' ? t('all') : t('m_' + k))}</button>`).join('')}</div>
+<div class="mopts"><label class="chk"><input type="checkbox" id="mkHide"${m.hideSold ? ' checked' : ''}>${esc(t('mk_hide_sold'))}</label>${price}${cond}${S.q ? `<button type="button" class="fs on" data-clearq>“${esc(S.q)}” ×</button>` : ''}<span class="mcount">${esc(t('mk_items', { n: items.length }))}</span></div></div>
+<div class="mlist">${shown.length ? shown.map(mkCard).join('') + (items.length > shown.length ? `<div class="mmore"><button type="button" class="btn2" data-mkmore>${esc(t('more'))} (${items.length - shown.length})</button></div>` : '')
+    : `<div class="mempty2"><p>${esc(t('mk_empty'))}</p>${m.di >= 0 ? `<button type="button" class="btn2" data-mkall>${esc(t('mk_empty_b'))}</button>` : ''}</div>`}</div></div>`;
+  const nc = host.querySelector('.mcats'); if (nc) nc.scrollLeft = sl;
+}
+function renderFeedKeep() { const h = $('#mkt'), y = h.scrollTop; renderFeed(); h.scrollTop = y; }
+function openArea() {
+  S.view = openArea;
+  const c = S.mk.city, cnt = {}, dc = {};
+  for (const l of S.filtered) { cnt[l.city] = (cnt[l.city] || 0) + 1; if (l.city === c) dc[l.di] = (dc[l.di] || 0) + 1; }
+  const ds = GEO[c].d.map((d, i) => [i, dc[i] || 0]).filter(x => x[1]);
+  openModal(`<h2>${esc(t('mk_area'))}</h2><h3 class="ah">${esc(t('mk_city'))}</h3><div class="achips">${CITIES.map(k => `<button type="button" data-mkcity="${k}" aria-pressed="${k === c}">${esc(place(k))}<em>${cnt[k] || 0}</em></button>`).join('')}</div>
+${ds.length > 1 ? `<h3 class="ah">${esc(t('mk_dist'))}</h3><div class="achips"><button type="button" data-mkdi="-1" aria-pressed="${S.mk.di < 0}">${esc(t('mk_allcity', { c: place(c) }))}<em>${cnt[c] || 0}</em></button>${ds.map(([i, n]) => `<button type="button" data-mkdi="${i}" aria-pressed="${S.mk.di === i}">${esc(dname(c, i))}<em>${n}</em></button>`).join('')}</div>` : ''}
+<div class="frow" style="margin-top:18px;justify-content:flex-end"><button type="button" class="btn2" data-close>${esc(t('close'))}</button></div>`, true);
+}
+function openMk(id) {
+  const l = find(id); if (!l) return;
+  S.mkSel = id; S.sel = id; S.pinDirty = true; MV && MV.req();
+  const sv = S.saved.has(id), url = shareURL(l), ti = title(l), digits = l.seller.phone.replace(/\D/g, ''), sh = sellerStats(l.seller.name);
+  const pool = S.listings.filter(x => x.status === 'live' && x.sec === 'market' && x.id !== id);
+  const others = pool.filter(x => x.seller.name === l.seller.name).sort((a, b) => ageMin(a) - ageMin(b)).slice(0, 4);
+  const similar = pool.filter(x => x.sub === l.sub && x.city === l.city && x.seller.name !== l.seller.name && x.st !== 'sold').sort((a, b) => ageMin(a) - ageMin(b)).slice(0, 4);
+  const media = l.photos && l.photos.length ? `<div class="mdimg ph">${l.photos.map(p => `<img src="${esc(p)}" alt="">`).join('')}</div>` : `<div class="mdimg c-${esc(l.sub)}">${itemSVG(l)}<span class="cap">${esc(t('mk_nophoto'))}</span></div>`;
+  const d = $('#mdet');
+  d.innerHTML = `<div class="mdw" role="dialog" aria-modal="true" aria-label="${esc(ti)}"><div class="mds">
+<div class="mdtop"><button type="button" data-mkclose aria-label="${esc(t('back'))}"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-copy="${esc(url)}" aria-label="${esc(t('share'))}"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg></button></div>
+${media}
+<div class="mseller"><div class="av">${esc(l.seller.name.slice(0, 1))}</div><div><b>${esc(l.seller.name)}</b><small>${esc(spot(l))}</small></div><div class="mstat"><b>${esc(t('mk_sold_n', { n: sh.sold }))}</b><small>${esc(t('mk_since', { n: sh.mo }))}</small></div></div>
+<div class="mdb"><h1>${stBadge(l)}<span>${esc(ti)}</span></h1><p class="mmeta">${esc(t('m_' + l.sub))} · ${esc(cap(t('c_' + (l.cond || 'used'))))} · ${esc(ageTxt(l))}</p><p class="mdesc">${esc(desc(l))}</p><p class="mmeta">${esc(t('likes_n', { n: likesOf(l) }))} · ${esc(t('views_n', { n: l.views || 1 }))}</p></div>
+<div class="msafe">${icon('shield')}<span>${esc(t('mk_tip'))}</span></div>
+<div class="msec"><h3>${esc(t('mk_meet'))}</h3><div class="mmap" id="mdmap"><canvas></canvas></div><p class="note">${esc(where(l))}</p></div>
+${others.length ? `<div class="msec"><h3>${esc(t('mk_other', { name: l.seller.name }))}</h3><div class="mgrid">${others.map(mkMini).join('')}</div></div>` : ''}
+${similar.length ? `<div class="msec"><h3>${esc(t('mk_similar'))}</h3><div class="mgrid">${similar.map(mkMini).join('')}</div></div>` : ''}
+<div class="msec"><h3>${esc(t('share'))}</h3><div class="share"><div class="qr">${qrSVG(url)}</div><div><p class="note" style="margin:0">${esc(t('qr_note'))}</p><div class="url">${esc(url)}</div><button type="button" class="btn2" data-copy="${esc(url)}">${esc(t('copy'))}</button></div></div><p class="note">${esc(t('code'))} ${esc(l.code)}</p></div>
+</div>
+<div class="mbar"><button type="button" class="mhrt" data-heart="${esc(id)}" aria-pressed="${sv}" aria-label="${esc(t(sv ? 'unsave' : 'save'))}">${icon('heart')}</button><span class="vr"></span><div class="mbp"><b>${mkPrice(l)}</b><small>${esc(l.price ? t(l.nego ? 'nego' : 'nonego') : t('m_' + l.sub))}</small></div>
+${l.st === 'sold' ? `<span class="mdone">${esc(t('mk_soldmsg'))}</span>` : `<div class="mcta"><div class="mcon" hidden><a class="wa" href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a><a class="ln" href="https://line.me/R/msg/text/?${encodeURIComponent(ti + ' ' + url)}" target="_blank" rel="noopener">LINE</a><a class="tl" href="tel:+${digits}">${esc(t('call'))} ${esc(l.seller.phone)}</a></div><button type="button" class="mcbtn" data-mkcon aria-expanded="false">${esc(t('mk_contact'))}</button></div>`}</div></div>`;
+  d.hidden = false; d.querySelector('.mds').scrollTop = 0;
+  if (S.mdmv) { S.mdmv.destroy(); S.mdmv = null; }
+  const dm = $('#mdmap'); if (dm) { S.mdmv = new MapView(dm, dm.querySelector('canvas'), { tiles: true, static: true, districts: false, marker: { x: l.x, y: l.y, col: '#1b5fd9' } }); S.mdmv.setCity(l.city, [l.x, l.y, 2.2]); }
+}
+function closeMk() { const d = $('#mdet'); if (!d || d.hidden) return; if (S.mdmv) { S.mdmv.destroy(); S.mdmv = null; } d.hidden = true; d.innerHTML = ''; S.mkSel = null; S.sel = null; S.pinDirty = true; MV && MV.req(); }
+
+/* ================= app bar (phones) ================= */
+function setBn(k) { for (const b of $$('#bnav [data-bn]')) b.toggleAttribute('aria-current', b.dataset.bn === k); }
+function openMy() {
+  const u = S.user, row = (k, ic, label, extra = '') => `<button type="button" ${k}>${icon(ic)}<span>${esc(label)}</span>${extra}</button>`;
+  openModal(`<div class="myh"><div class="av">${u ? esc(u.name.slice(0, 1)) : icon('user')}</div><div><b>${esc(u ? u.name : t('login'))}</b><small>${esc(u ? t('r_' + u.role) : t('my_guest'))}</small></div>${u ? `<button type="button" class="btn2" data-logout>${esc(t('logout'))}</button>` : `<button type="button" class="btnp" data-mylogin>${esc(t('login'))}</button>`}</div>
+<div class="myset"><label><span>${esc(t('set_lang'))}</span><select class="langSel">${LANGS.map(([k, n]) => o(k, n, S.lang)).join('')}</select></label><label><span>${esc(t('set_cur'))}</span><select class="curSel">${[['orig', t('cur_orig')], ['LAK', '₭ LAK'], ['USD', '$ USD'], ['THB', '฿ THB']].map(([k, n]) => o(k, n, S.cur)).join('')}</select></label></div>
+<div class="mylist">${row('data-bn="saved"', 'heart', t('saved'), `<em>${S.saved.size}</em>`)}${row('data-apply="agent"', 'agent', t('apply_agent'))}${row('data-apply="owner"', 'stay', t('apply_owner'))}</div>
+<div class="mylist">${['about', 'help', 'terms', 'privacy'].map(k => row(`data-info="${k}"`, 'info', t('f_' + k))).join('')}${row('data-openadmin', 'lock', t('admin'))}</div>
+<p class="note">${esc(t('rates'))}</p><p class="note">${esc(t('sample'))}</p>`, true);
+  S.view = openMy; setBn('my');
+}
+function setSheet(open) { const b = document.body; b.classList.toggle('v-list', open); b.classList.toggle('v-map', !open); setToggle(); }
+(function sheetDrag() {
+  const lh = $('.lhead'), list = $('#list'), mob = matchMedia('(max-width:899px)'); let y0 = null, dy = 0, moved = false;
+  lh.addEventListener('pointerdown', e => { if (!mob.matches || e.target.closest('select,button')) return; y0 = e.clientY; dy = 0; moved = false; lh.setPointerCapture(e.pointerId); list.classList.add('drag'); });
+  lh.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; if (Math.abs(dy) > 6) moved = true; if (!moved) return; const open = document.body.classList.contains('v-list'), H = list.offsetHeight - 66; list.style.transform = `translateY(${Math.min(H, Math.max(0, (open ? 0 : H) + dy))}px)`; });
+  const end = () => { if (y0 === null) return; y0 = null; list.classList.remove('drag'); list.style.transform = ''; const open = document.body.classList.contains('v-list'); setSheet(moved ? (dy < -40 ? true : dy > 40 ? false : open) : !open); };
+  lh.addEventListener('pointerup', end); lh.addEventListener('pointercancel', end);
+})();
+function goHome() { closeModal(); closeSaved(); closeMk(); closeDetail(); if (feedMode()) { $('#mkt').scrollTop = 0; return; } document.body.classList.add('v-map'); document.body.classList.remove('v-list'); setToggle(); MV.resize(); MV.setCity(MV.city || 'vte'); }
+function bottomNav(k) {
+  if (k === 'home') return goHome();
+  if (k === 'search') { closeSaved(); closeMk(); closeDetail(); const q = $('#q'); q.scrollIntoView({ block: 'nearest' }); return q.focus(); }
+  if (k === 'post') { closeSaved(); return feedMode() ? choosePost('market') : openPost(); }
+  if (k === 'saved') { closeModal(); closeMk(); return $('#drawer').classList.contains('open') ? closeSaved() : openSaved(); }
+  if (k === 'my') { closeSaved(); closeMk(); return openMy(); }
+}
+
 /* ================= start ================= */
 function openFromHash() {
   const m = location.hash.match(/^#l-([A-Z0-9]{6})$/); if (!m) return;
   const l = S.listings.find(x => x.code === m[1]); if (!l) return;
-  if (l.sec !== S.tab) { S.tab = l.sec; renderStatic(); applyFilters(); }
-  MV.setCity(l.city, [l.x, l.y, 2.5]); openDetail(l.id, false);
+  if (l.sec !== S.tab) { S.tab = l.sec; renderStatic(); applyFilters(); setMode(); }
+  if (l.sec !== 'market' || S.mk.map) MV.setCity(l.city, [l.x, l.y, 2.5]); openDetail(l.id, false);
 }
 function init(raw) {
   for (const k of CITIES) prepCity(k, raw[k]);
@@ -780,7 +925,8 @@ function init(raw) {
   MV = new MapView($('#map'), $('#cv'), { tiles: true, onDraw: onMainDraw, onSettle: onMainSettle });
   const v = kept.view && GEO[kept.view[0]] ? kept.view : null;
   if (v) MV.setCity(v[0], [v[1], v[2], v[3]]); else MV.setCity('vte');
-  applyFilters();
+  if (!CITIES.includes(S.mk.city)) S.mk.city = 'vte';
+  applyFilters(); setMode();
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
 }
