@@ -134,10 +134,12 @@ button.fs{display:inline-flex;align-items:center;gap:5px}
 .mcity{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 80px)}
 .mcity button{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);font-size:13px;font-weight:700;color:var(--sub);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .mcity button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.credit{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 250px);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.88);color:#3b4450;border-radius:4px;padding:2px 4px 2px 7px;font-size:12px;line-height:1.5}
-.credit a{color:#1f3b5c}
-.cinfo{width:22px;height:22px;border:1px solid #c7cdd4;border-radius:50%;background:#fff;color:#3b4450;font:700 12px/1 serif;padding:0}
-.cmore{flex-basis:100%;padding:0 0 3px}
+.credit{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 250px);display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:rgba(255,255,255,.78);color:#3b4450;border-radius:3px;padding:1px 2px 1px 5px;font-size:10px;line-height:1.4}
+.credit a{color:#1f3b5c;text-decoration:none}
+.credit.min{padding:0;background:none}
+.cinfo{width:16px;height:16px;border:1px solid #c7cdd4;border-radius:50%;background:rgba(255,255,255,.85);color:#56616d;font:700 10px/1 serif;padding:0}
+.cmore{flex-basis:100%;padding:0 0 2px}
+.mcr{position:absolute;right:4px;bottom:3px;font-size:9px;line-height:1.3;color:#3b4450;background:rgba(255,255,255,.75);border-radius:2px;padding:0 3px;pointer-events:none}
 .mempty{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#191f28;color:#fff;border-radius:22px;padding:6px 6px 6px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;max-width:calc(100% - 24px)}
 .mempty span{overflow:hidden;text-overflow:ellipsis}
 .mempty button{flex:none;height:34px;border:0;border-radius:17px;background:#fff;color:#191f28;font-weight:700;font-size:13px;padding:0 12px}
