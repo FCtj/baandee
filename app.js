@@ -412,7 +412,7 @@ function passes(l) {
 }
 function applyFilters() { S.filtered = S.listings.filter(l => l.status === 'live' && l.sec === S.tab && passes(l)); S.pinDirty = true; MV && MV.req(); updateList(); renderCities(); S.mkShown = 40; renderFeed(); }
 
-function setCredit() { const el = $('#credit'); if (!el) return; const open = S.creditOpen; el.innerHTML = (TILES.ok !== false ? `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>` : `<span>BaanDee</span>`) + `<button type="button" class="cinfo" data-credit aria-expanded="${!!open}" aria-label="${esc(t('map_info'))}">i</button>` + (open ? `<span class="cmore">${esc(t('map_note') + ' · ' + t('approx'))}</span>` : ''); }
+function setCredit() { const el = $('#credit'); if (!el) return; const open = S.creditOpen, min = S.creditMin && !open; el.classList.toggle('min', min); el.innerHTML = (min ? '' : TILES.ok !== false ? `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>` : `<span>BaanDee</span>`) + `<button type="button" class="cinfo" data-credit aria-expanded="${!!open}" aria-label="${esc(t('map_info'))}">i</button>` + (open ? `<span class="cmore">${esc(t('map_note') + ' · ' + t('approx'))}</span>` : ''); }
 /* ================= header, tabs, filter bar ================= */
 function renderStatic() {
   document.documentElement.lang = S.lang;
@@ -552,7 +552,7 @@ function openDetail(id, center) {
   MV && MV.req();
   for (const el of $$('.it')) el.classList.toggle('on', el.dataset.id === id);
   const sv = S.saved.has(l.id), url = shareURL(l), ti = title(l), digits = l.seller.phone.replace(/\D/g, '');
-  const media = l.photos && l.photos.length ? `<div class="gal">${l.photos.map(p => `<img src="${esc(p)}" alt="">`).join('')}</div>` : `<div class="dmap" id="dmap"><canvas></canvas></div><span class="cap">${esc(t('no_photo'))}</span>`;
+  const media = l.photos && l.photos.length ? `<div class="gal">${l.photos.map(p => `<img src="${esc(p)}" alt="">`).join('')}</div>` : `<div class="dmap" id="dmap"><canvas></canvas><span class="mcr">© OpenStreetMap</span></div><span class="cap">${esc(t('no_photo'))}</span>`;
   const near = S.listings.filter(x => x.status === 'live' && x.id !== l.id && x.sec === l.sec && x.city === l.city).map(x => [x, (x.x - l.x) ** 2 + (x.y - l.y) ** 2]).sort((a, b) => a[1] - b[1]).slice(0, 3).map(a => a[0]);
   const d = $('#detail');
   d.innerHTML = `<div class="dtop"><button type="button" class="back" data-closedetail><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>${esc(t('back'))}</button><div style="display:flex;gap:4px"><button type="button" class="hrt" style="position:static" data-heart="${esc(l.id)}" aria-pressed="${sv}" aria-label="${esc(t(sv ? 'unsave' : 'save'))}">${icon('heart')}</button></div></div>
@@ -865,7 +865,7 @@ ${media}
 <div class="mseller"><div class="av">${esc(l.seller.name.slice(0, 1))}</div><div><b>${esc(l.seller.name)}</b><small>${esc(spot(l))}</small></div><div class="mstat"><b>${esc(t('mk_sold_n', { n: sh.sold }))}</b><small>${esc(t('mk_since', { n: sh.mo }))}</small></div></div>
 <div class="mdb"><h1>${stBadge(l)}<span>${esc(ti)}</span></h1><p class="mmeta">${esc(t('m_' + l.sub))} · ${esc(cap(t('c_' + (l.cond || 'used'))))} · ${esc(ageTxt(l))}</p><p class="mdesc">${esc(desc(l))}</p><p class="mmeta">${esc(t('likes_n', { n: likesOf(l) }))} · ${esc(t('views_n', { n: l.views || 1 }))}</p></div>
 <div class="msafe">${icon('shield')}<span>${esc(t('mk_tip'))}</span></div>
-<div class="msec"><h3>${esc(t('mk_meet'))}</h3><div class="mmap" id="mdmap"><canvas></canvas></div><p class="note">${esc(where(l))}</p></div>
+<div class="msec"><h3>${esc(t('mk_meet'))}</h3><div class="mmap" id="mdmap"><canvas></canvas><span class="mcr">© OpenStreetMap</span></div><p class="note">${esc(where(l))}</p></div>
 ${others.length ? `<div class="msec"><h3>${esc(t('mk_other', { name: l.seller.name }))}</h3><div class="mgrid">${others.map(mkMini).join('')}</div></div>` : ''}
 ${similar.length ? `<div class="msec"><h3>${esc(t('mk_similar'))}</h3><div class="mgrid">${similar.map(mkMini).join('')}</div></div>` : ''}
 <div class="msec"><h3>${esc(t('share'))}</h3><div class="share"><div class="qr">${qrSVG(url)}</div><div><p class="note" style="margin:0">${esc(t('qr_note'))}</p><div class="url">${esc(url)}</div><button type="button" class="btn2" data-copy="${esc(url)}">${esc(t('copy'))}</button></div></div><p class="note">${esc(t('code'))} ${esc(l.code)}</p></div>
@@ -929,6 +929,8 @@ function init(raw) {
   applyFilters(); setMode();
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
+  const shrink = () => { if (!S.creditMin) { S.creditMin = true; setCredit(); } };
+  setTimeout(shrink, 5000); $('#map').addEventListener('pointerdown', e => { if (!e.target.closest('.credit')) shrink(); });
 }
 fetch('map.json').then(r => r.json()).then(init).catch(err => { $('#cards').innerHTML = `<div class="empty">Map data failed to load: ${esc(err.message)}</div>`; });
 }
