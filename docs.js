@@ -34,7 +34,7 @@ const UI = {
   rent: ['ເຊົ່າ', '임대(세입자)', 'Renting', '租房', 'เช่า', 'Thuê', '賃借'],
   checked: ['ກວດແລ້ວ {n}/{m}', '확인 {n}/{m}', '{n} of {m} checked', '已确认 {n}/{m}', 'ตรวจแล้ว {n}/{m}', 'Đã kiểm {n}/{m}', '確認 {n}/{m}'],
   sources: ['ແຫຼ່ງຂໍ້ມູນ', '출처', 'Sources', '来源', 'แหล่งที่มา', 'Nguồn', '出典'],
-  asof: ['ຂໍ້ມູນເດືອນ ທັນວາ 2026. ອາກອນ ແລະ ຄ່າທຳນຽມປ່ຽນໄດ້, ກະລຸນາກວດທີ່ຫ້ອງການທີ່ດິນ.', '2026년 12월 조사 기준이에요. 세율·수수료는 바뀔 수 있으니 토지사무소에서 확인하세요.', 'Researched December 2026. Taxes and fees change, so confirm at the land office.', '2026年12月整理。税费可能变化，请向土地办公室确认。', 'ข้อมูล ธ.ค. 2026 ภาษีและค่าธรรมเนียมอาจเปลี่ยน โปรดตรวจที่สำนักงานที่ดิน', 'Cập nhật 12/2026. Thuế, phí có thể thay đổi; hãy hỏi văn phòng đất đai.', '2026年12月時点。税・手数料は変わるので土地事務所で確認を。'],
+  asof: ['ຂໍ້ມູນເດືອນ ທັນວາ 2026. ອ້າງອີງສະເພາະກົດໝາຍ, ຂໍ້ຕົກລົງ ແລະ ເວັບໄຊທາງການຂອງລັດຖະບານລາວ. ອາກອນ ແລະ ຄ່າທຳນຽມປ່ຽນໄດ້, ກະລຸນາກວດທີ່ຫ້ອງການທີ່ດິນ.', '2026년 12월 기준이에요. 근거는 라오스 정부의 법·결정·공식 포털 자료만 달았어요. 세율·수수료는 바뀔 수 있으니 토지사무소에서 확인하세요.', 'As of December 2026. Only Lao government laws, decisions and official portals are cited. Taxes and fees change, so confirm at the land office.', '截至2026年12月。仅引用老挝政府法律、决定和官方门户。税费可能变化，请向土地办公室确认。', 'ข้อมูล ธ.ค. 2026 อ้างอิงเฉพาะกฎหมาย ข้อตกลง และเว็บไซต์ทางการของรัฐบาลลาว ภาษีและค่าธรรมเนียมอาจเปลี่ยน โปรดตรวจที่สำนักงานที่ดิน', 'Cập nhật 12/2026. Chỉ trích dẫn luật, quyết định và cổng thông tin chính thức của Chính phủ Lào. Thuế, phí có thể thay đổi; hãy hỏi văn phòng đất đai.', '2026年12月時点。ラオス政府の法令・決定・公式ポータルのみを根拠にしています。税・手数料は変わるので土地事務所で確認を。'],
   notlegal: ['ນີ້ແມ່ນແບບຮ່າງເພື່ອອ້າງອີງ ບໍ່ແມ່ນຄຳແນະນຳທາງກົດໝາຍ. ກ່ອນລົງລາຍເຊັນ ໃຫ້ທະນາຍຄວາມ ຫຼື ຊ່າງຮັບຮອງໃນລາວກວດກາ.', '참고용 초안이며 법률 자문이 아니에요. 서명 전에 라오스 변호사나 공증사무소의 검토를 받으세요.', 'This is a reference draft, not legal advice. Have a Lao lawyer or notary review it before signing.', '这是参考草稿，不是法律意见。签字前请老挝律师或公证处审阅。', 'นี่เป็นร่างอ้างอิง ไม่ใช่คำแนะนำทางกฎหมาย ควรให้ทนายหรือโนตารีในลาวตรวจก่อนลงนาม', 'Đây là bản nháp tham khảo, không phải tư vấn pháp lý. Hãy nhờ luật sư hoặc công chứng tại Lào xem trước khi ký.', '参考用の下書きで法的助言ではありません。署名前にラオスの弁護士か公証役場で確認してください。'],
   laonote: ['ການຂຶ້ນທະບຽນ ແລະ ຮັບຮອງ ໃຊ້ພາສາລາວ. ສະບັບພາສາອື່ນແມ່ນສຳລັບອ່ານເຂົ້າໃຈ.', '등록·공증은 라오어 본으로 해요. 다른 언어는 이해를 돕는 번역이에요.', 'Registration and notarisation use the Lao text; the other language is for understanding.', '登记和公证使用老挝语文本，其他语言用于理解。', 'การจดทะเบียนและรับรองใช้ฉบับภาษาลาว ภาษาอื่นเพื่อความเข้าใจ', 'Đăng ký và công chứng dùng bản tiếng Lào; bản kia để đọc hiểu.', '登記・公証はラオ語版で行います。他言語は理解用の訳です。'],
   lease: ['ສັນຍາເຊົ່າ', '임대차 계약서', 'Lease', '租赁合同', 'สัญญาเช่า', 'Hợp đồng thuê', '賃貸借契約書'],
@@ -58,26 +58,38 @@ const UI = {
   ask: ['ຖາມ', '물어볼 것', 'Ask', '要问', 'ถาม', 'Hỏi', '確認']
 };
 
-/* ---------------- sources ---------------- */
+/* ---------------- sources: official Lao government documents only ---------------- */
+const GZ = 'https://laoofficialgazette.gov.la/kcfinder/upload/files/';
 const SRC = {
-  ll: ['Land Law No.70/NA (2019), unofficial English translation', 'https://laolandinfo.org/wp-content/uploads/2021/05/Land-Law-2019_Eng-Unofficial-Translation.pdf'],
-  wb: ['World Bank, Doing Business 2020: Lao PDR (Registering Property, Vientiane)', 'https://www.doingbusiness.org/content/dam/doingBusiness/country/l/lao-pdr/LAO.pdf'],
-  ml: ['Multilaw Real Estate Guide: Laos (Tilleke & Gibbins)', 'https://www.multilaw.com/Multilaw/Multilaw/RealEstate/Real_Estate_Guide_Laos.aspx'],
-  tg: ['Tilleke & Gibbins: Decree on Condominiums No. 352/GOV', 'https://www.tilleke.com/insights/laos-details-procedures-for-condominium-ownership-and-operations/'],
-  jc: ['JCLao: Lease Agreements in Laos, Tips & Hints', 'https://jclao.com/?p=16833'],
-  pwc: ['PwC Worldwide Tax Summaries: Lao PDR, individual income', 'https://taxsummaries.pwc.com/lao-pdr/individual/income-determination'],
-  vdb: ['VDB Loi: Laos Tax Booklet 2022-2023', 'https://www.vdb-loi.com/wp-content/uploads/2022/09/Laos-Tax-Booklet_2022-2023.pdf'],
-  kkc: ['KKC Real Estate: Understanding Land Titles in Laos', 'https://kkcrealestate.com/information/understanding-land-titles/'],
-  pm: ['Prime Mekong Estate: Can foreigners own property in Laos?', 'https://prime-mekong.com/en/journal/can-foreigners-own-property-in-laos'],
-  liwg: ['LIWG / NLMA: policy overview on land registration and titling', 'https://laolandinfo.org/wp-content/uploads/2019/09/Report-Policy-Overview-on-CLRT-LIWG.pdf']
+  ll: { s: ['ກົດໝາຍວ່າດ້ວຍທີ່ດິນ', '토지법', 'Land Law'], f: ['ກົດໝາຍວ່າດ້ວຍທີ່ດິນ (ສະບັບປັບປຸງ) ເລກທີ 70/ສພຊ, 21/06/2019', '토지법(개정) 제70/NA호, 2019.6.21', 'Land Law (amended) No. 70/NA, 21 June 2019'], o: 0, u: GZ + encodeURIComponent('70ສພຊ2019.pdf') },
+  cc: { s: ['ປະມວນກົດໝາຍແພ່ງ', '민법전', 'Civil Code'], f: ['ປະມວນກົດໝາຍແພ່ງ ເລກທີ 55/ສພຊ, 06/12/2018 (ສະບັບແປພາສາອັງກິດ)', '민법전 제55/NA호, 2018.12.6 (관보 게재 영문 번역본)', 'Civil Code No. 55/NA, 6 December 2018 (English translation posted on the Gazette)'], o: 0, u: GZ + 'ilovepdf_merged%20(4).pdf' },
+  itl: { s: ['ກົດໝາຍວ່າດ້ວຍອາກອນລາຍໄດ້', '소득세법', 'Income Tax Law'], f: ['ກົດໝາຍວ່າດ້ວຍອາກອນລາຍໄດ້ ເລກທີ 67/ສພຊ, 18/06/2019', '소득세법 제67/NA호, 2019.6.18', 'Law on Income Tax No. 67/NA, 18 June 2019'], o: 1, u: 'https://ftp.laotradeportal.gov.la/en-gb/site/display/1843' },
+  ltl: { s: ['ກົດໝາຍວ່າດ້ວຍອາກອນທີ່ດິນ', '토지세법', 'Land Tax Law'], f: ['ກົດໝາຍວ່າດ້ວຍອາກອນທີ່ດິນ ເລກທີ 35/ສພຊ, 17/07/2023', '토지세법 제35/NA호, 2023.7.17', 'Law on Land Tax No. 35/NA, 17 July 2023'], o: 0, u: GZ + encodeURIComponent('35ສພຊ2023.pdf') },
+  bank: { s: ['ຂໍ້ຕົກລົງ 0506', '결정 0506호', 'Decision 0506'], f: ['ຂໍ້ຕົກລົງວ່າດ້ວຍ ການຊຳລະເງິນ ຊື້ ຂາຍ ສິດນຳໃຊ້ທີ່ດິນ ຜ່ານລະບົບທະນາຄານ ເລກທີ 0506, 10/04/2025', '토지 사용권 매매대금의 은행 결제에 관한 결정 제0506호, 2025.4.10', 'Decision No. 0506 on paying for land use rights through the banking system, 10 April 2025'], o: 0, u: GZ + '0506.pdf' },
+  form: { s: ['ຂໍ້ຕົກລົງແບບພິມໃບຕາດິນ', '땅 문서 양식 결정', 'Land title form decision'], f: ['ຂໍ້ຕົກລົງວ່າດ້ວຍ ການກຳນົດເນື້ອໃນແບບພິມ ແລະ ການພິມຕາມແບບພິມ ໃບທະບຽນທີ່ດິນ ແລະ ໃບຕາດິນ, 29/06/2026', '토지대장·땅 문서 양식에 관한 결정, 2026.6.29 (농업환경부)', 'Decision on the content and printing of land register and land title forms, 29 June 2026 (Ministry of Agriculture and Environment)'], o: 0, u: GZ + '2774-29-6-2026_0001.pdf' },
+  ltp163: { s: ['ປະຕູການຄ້າລາວ: ຂຶ້ນທະບຽນທຸລະກຳທີ່ດິນ', '무역포털: 토지 거래 등록', 'Trade Portal: land transactions'], f: ['ເອກະສານຂັ້ນຕອນ "ການຂຶ້ນທະບຽນທຸລະກຳກ່ຽວກັບທີ່ດິນ" (ກະຊວງຊັບພະຍາກອນທຳມະຊາດ ແລະ ສິ່ງແວດລ້ອມ, 2017)', '업무안내서 「토지 관련 거래 등록」 (자원환경부, 2017)', 'Datasheet "Registration of Land-related Transactions" (MONRE, 2017)'], o: 1, u: 'https://ftp.laotradeportal.gov.la/upload/files/163.Registration_of_Land-related_Transactions.pdf' },
+  ltp14: { s: ['ປະຕູການຄ້າລາວ: ການຮັບຮອງເອກະສານ', '무역포털: 공증', 'Trade Portal: notarisation'], f: ['ເອກະສານຂັ້ນຕອນ "ການຮັບຮອງເອກະສານ" (ກະຊວງຍຸຕິທຳ)', '업무안내서 「문서 공증」 (법무부)', 'Datasheet "Notarisation of Documents" (Ministry of Justice)'], o: 1, u: 'https://laotradeportal.gov.la/upload/files/14._Notarisation_of_Documents_to_confirm_its_Validity.pdf' },
+  ipd: { s: ['ສົ່ງເສີມການລົງທຶນ: ຂຶ້ນທະບຽນຊັບສິນ', '투자진흥 포털: 부동산 등록', 'Invest Laos: registering property'], f: ['ຄຳຖາມ-ຄຳຕອບ "ການຂຶ້ນທະບຽນຊັບສິນ"', '「부동산 등록」 안내', '"For Registering Property" guide'], o: 2, u: 'https://db.investlaos.gov.la/en/?p=1047' }
 };
-const srcTag = (keys, art) => `<small>${art ? esc(art) + ' · ' : ''}${keys.map(k => `<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0].split(':')[0].split(',')[0])}</a>`).join(', ')}</small>`;
+const PUB = [['ຈົດໝາຍເຫດທາງລັດຖະການ (ກະຊວງຍຸຕິທຳ)', '라오스 관보 (법무부)', 'Lao Official Gazette (Ministry of Justice)'], ['ປະຕູການຄ້າລາວ (ກະຊວງອຸດສາຫະກຳ ແລະ ການຄ້າ)', '라오스 무역포털 (산업통상부)', 'Lao Trade Portal (Ministry of Industry and Commerce)'], ['ເວັບໄຊສົ່ງເສີມການລົງທຶນ ສປປ ລາວ', '라오스 투자진흥 포털', 'Invest Laos (government investment portal)']];
+/* "117", "104·105", "141-6" → localized article label */
+function artTxt(a) {
+  const ps = String(a).split('·').map(p => p.split('-'));
+  const c = ci();
+  if (c === 1) return ps.map(([n, i]) => `제${n}조${i ? ' ' + i + '호' : ''}`).join(', ');
+  if (c === 0) return ps.map(([n, i]) => `ມາດຕາ ${n}${i ? ' ຂໍ້ ' + i : ''}`).join(', ');
+  return ps.map(([n, i]) => `Art. ${n}${i ? '(' + i + ')' : ''}`).join(', ');
+}
+/* cites: [[key, articles?], ...] */
+const cite = cs => cs && cs.length ? `<small class="cite">${cs.map(([k, a]) => `<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(G(SRC[k].s))}${a ? ' ' + esc(artTxt(a)) : ''}</a>`).join(' · ')}</small>` : '';
+const srcTag = keys => cite(keys.map(k => [k]));
 
 /* ---------------- visual deal guide: plain words, [lo, ko, en] ---------------- */
 const GI = {
   house: '<path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M9 20v-5h6v5"/>',
   key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/>',
   condo: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/>',
+  state: '<path d="M4 21h16M6 21V11M10 21V11M14 21V11M18 21V11M3 11h18L12 4z"/>',
   doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
   id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4M15 10h3M15 13h3"/>',
   office: '<path d="M3 21h18M5 21V9h14v12M3 9l9-5 9 5"/><path d="M9 13v4M12 13v4M15 13v4"/>',
@@ -88,6 +100,7 @@ const GI = {
   pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
   done: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="m9 15 2 2 4-4"/>',
   money: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',
+  bank: '<path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9M3 10h18L12 4z"/>',
   safe: '<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 9v1M15 12h-1"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   bolt: '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
@@ -105,12 +118,11 @@ const gi = k => `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true">${GI[k] 
 const L3 = {
   foreign: ['ຖ້າທ່ານເປັນຄົນຕ່າງປະເທດ', '외국인이라면', 'If you are a foreigner'],
   pre: ['ກ່ອນເຊັນສັນຍາ ກວດ 5 ຢ່າງນີ້', '계약 전에 꼭 확인할 5가지', 'Check these 5 things before signing'],
-  flow: ['ຂັ້ນຕອນການຊື້ (ວຽງຈັນ, ປະມານ 4 ອາທິດ)', '사는 순서 한눈에 (비엔티안, 약 4주)', 'How buying works (Vientiane, about 4 weeks)'],
-  days: ['{n} ວັນ', '{n}일', '{n} d'],
-  total: ['ລວມປະມານ {n} ວັນ', '모두 약 {n}일', 'About {n} days in total'],
+  flow: ['ຂັ້ນຕອນການຊື້ 6 ຂັ້ນ', '사는 순서 6단계', 'Buying in 6 steps'],
   money: ['ເງິນຈ່າຍແນວໃດ', '돈은 이렇게', 'How the money moves'],
-  paynote: ['ໂອນຜ່ານທະນາຄານ ບໍ່ແມ່ນເງິນສົດ: ມີຫຼັກຖານ ແລະ ສົ່ງເງິນກັບປະເທດໄດ້ງ່າຍ.', '현금 말고 은행 송금으로: 기록이 남고, 나중에 돈을 본국으로 보낼 때도 필요해요.', 'Bank transfer, not cash: you keep a record and can send money home later.'],
-  costs: ['ຄ່າໃຊ້ຈ່າຍເພີ່ມ (ຕົວຢ່າງ ລາຄາ $100,000)', '추가로 드는 돈 (예: 집값 $100,000)', 'Extra costs (example: price $100,000)'],
+  viabank: ['ໂອນຜ່ານທະນາຄານ', '은행 송금', 'bank transfer'],
+  memo: ['ໃບຢັ້ງຢືນການໂອນຕ້ອງມີ', '송금 증빙에 꼭 들어갈 것', 'The transfer record must show'],
+  costs: ['ຄ່າໃຊ້ຈ່າຍເພີ່ມ (ຕົວຢ່າງ ລາຄາ 2,000,000,000 ກີບ)', '추가로 드는 돈 (예: 땅값 20억 낍)', 'Extra costs (example: price LAK 2,000,000,000)'],
   careful: ['ຢ່າເຮັດ 3 ຢ່າງນີ້', '이것만은 하지 마세요', 'Never do these'],
   rentflow: ['ຂັ້ນຕອນການເຊົ່າ', '빌리는 순서', 'How renting works'],
   must: ['7 ຢ່າງທີ່ຕ້ອງມີໃນສັນຍາເຊົ່າ', '임대 계약서에 꼭 넣을 7가지', '7 things every lease needs'],
@@ -119,63 +131,73 @@ const L3 = {
   good: ['ຮູ້ໄວ້', '알아두세요', 'Good to know'],
   write_sale: ['ຂຽນສັນຍາຊື້-ຂາຍ', '매매 계약서 쓰기', 'Write a sale contract'],
   write_lease: ['ຂຽນສັນຍາເຊົ່າ', '임대차 계약서 쓰기', 'Write a lease'],
-  basis: ['ຂໍ້ມູນອ້າງອີງ', '근거 자료 보기', 'Where this comes from'],
+  basis: ['ເອກະສານທາງການທີ່ອ້າງອີງ', '근거로 삼은 공식 자료', 'Official documents used'],
+  tip: ['ຄຳແນະນຳພາກປະຕິບັດ', '실무 팁', 'Practical tip'],
   donebox: ['ເຮັດແລ້ວ', '했어요', 'Done'],
   strength: ['ເອກະສານໃດເຂັ້ມແຂງ?', '어떤 서류가 힘이 셀까?', 'Which paper is strong?'],
   schem: ['ອ່ານໃບຕາດິນແນວໃດ', '땅 문서(ໃບຕາດິນ) 읽는 법', 'How to read a land title'],
-  schem_note: ['ຮູບອະທິບາຍໂຄງສ້າງ ບໍ່ແມ່ນເອກະສານແທ້', '구조를 설명하는 그림이에요 · 실제 서류 모양과 달라요', 'A diagram of the layout, not the real document'],
+  schem_note: ['ຮູບອະທິບາຍໂຄງສ້າງຕາມຂໍ້ຕົກລົງແບບພິມ 2026 · ບໍ່ແມ່ນເອກະສານແທ້ · ໃບເກົ່າອາດຕ່າງກັນ', '2026년 양식 결정을 바탕으로 그린 구조도예요 · 실제 서류 아님 · 예전 문서는 모양이 다를 수 있어요', 'Layout drawn from the 2026 form decision · not a real document · older titles may look different'],
+  front: ['ດ້ານໜ້າ', '앞면', 'Front'],
+  back: ['ດ້ານຫຼັງ: ຕາຕະລາງການເຄື່ອນໄຫວສິດ', '뒷면: 거래 기록 표', 'Back: record of transactions'],
   idcard: ['ເອກະສານຕົວຕົນ', '신분 서류', 'Identity papers'],
   neighbour: ['ດິນໃກ້ຄຽງ', '이웃 땅', 'neighbour'],
-  post: ['ຫຼັກໝາຍ', '경계 말뚝', 'boundary post']
+  post: ['ຫຼັກໝາຍ', '경계 말뚝', 'boundary post'],
+  noofficial: ['ບໍ່ມີເອກະສານທາງການ: ເປັນຄຳແນະນຳ', '공식 근거 없음 · 실무 조언', 'No official source: practical advice']
 };
 const GUIDE = {
   buy: {
     can: [
-      ['house', false, ['ເປັນເຈົ້າຂອງດິນ ຫຼື ເຮືອນ', '땅·주택 소유', 'Own land or a house'], ['ດິນເປັນຂອງພົນລະເມືອງລາວເທົ່ານັ້ນ', '땅은 라오스 국민만 가질 수 있어요', 'Only Lao citizens can hold land']],
-      ['key', true, ['ເຊົ່າດິນໄລຍະຍາວ', '땅 길게 빌리기', 'Long-term land lease'], ['ສູງສຸດ 30 ປີ, ຕໍ່ໄດ້', '최대 30년, 연장 가능', 'Up to 30 years, renewable']],
-      ['condo', true, ['ຊື້ຫ້ອງຄອນໂດ', '콘도 호실 사기', 'Buy a condo unit'], ['ໄດ້ໃບຢັ້ງຢືນກຳມະສິດຫ້ອງ', '호실 소유 증명서를 받아요', 'You get a unit ownership certificate']]
+      ['house', false, ['ເປັນເຈົ້າຂອງດິນ', '땅 소유', 'Own land'], ['ສິດນຳໃຊ້ທີ່ດິນຖາວອນແມ່ນຂອງພົນລະເມືອງລາວ', '영구적인 땅 사용권은 라오스 국민만', 'Permanent land use rights are for Lao citizens only']],
+      ['key', true, ['ເຊົ່າດິນຈາກຄົນລາວ', '라오스 국민의 땅 빌리기', 'Lease from a Lao citizen'], ['ສູງສຸດ 30 ປີ, ຕໍ່ໄດ້, ແຂວງອະນຸມັດ', '최대 30년·연장 가능·도 승인', 'Up to 30 years, renewable, provincial approval']],
+      ['condo', true, ['ຊື້ຫ້ອງຄອນໂດ', '콘도 호실 사기', 'Buy a condo unit'], ['ເປັນເຈົ້າຂອງຕາມອາຍຸອາຄານ', '건물 수명 동안 소유', 'Owned for the life of the building']],
+      ['state', true, ['ຊື້ສິດນຳໃຊ້ທີ່ດິນລັດແບບມີກຳນົດ', '국유지 사용권 기한부 구매', 'Buy a fixed-term State land right'], ['ສູງສຸດ 50 ປີ', '최대 50년', 'Up to 50 years']]
     ],
+    canCite: [['ll', '3·117·123·131·132']],
     pre: [
-      ['g_b1', 'doc', ['ເບິ່ງໃບຕາດິນສະບັບແທ້', '땅 문서 원본 보기', 'See the original title'], ['ຮູບຖ່າຍ ຫຼື ສຳເນົາບໍ່ພຽງພໍ. ສະບັບແທ້ມີພຽງສະບັບດຽວ.', '사진·복사본으로는 안 돼요. 원본은 딱 한 장뿐이에요.', 'A photo or copy is not enough. There is only one original.'], ['ll', 'ml']],
-      ['g_b2', 'id', ['ຊື່ຕ້ອງກົງກັນ', '이름이 같은지', 'Names must match'], ['ຊື່ໃນໃບຕາດິນ = ບັດປະຈຳຕົວຜູ້ຂາຍ. ຖ້າເປັນຂອງຜົວ-ເມຍ ທັງສອງຕ້ອງເຊັນ.', '땅 문서 이름 = 파는 사람 신분증 이름. 부부 공동이면 두 사람 모두 서명해야 해요.', 'Name on the title = seller’s ID. If a couple owns it, both must sign.'], ['ll', 'kkc']],
-      ['g_b3', 'office', ['ກວດທີ່ຫ້ອງການທີ່ດິນ', '토지사무소에서 확인', 'Check at the land office'], ['ໄປພ້ອມຜູ້ຂາຍ ຖາມວ່າມີການຈຳນອງ, ການເຊົ່າ ຫຼື ຂໍ້ຂັດແຍ່ງບໍ່.', '파는 사람과 함께 가서 대출 담보·다른 임대·분쟁이 걸려 있는지 물어봐요.', 'Go with the seller and ask about any loan, lease or dispute on it.'], ['wb', 'll']],
-      ['g_b4', 'map', ['ໄປເບິ່ງສະຖານທີ່ຈິງ', '현장에서 경계 보기', 'Walk the boundaries'], ['ກວດຫຼັກໝາຍ ແລະ ເນື້ອທີ່ກັບແຜນຜັງ, ຖາມເພື່ອນບ້ານນຳ.', '경계 말뚝과 넓이가 문서 그림과 같은지 보고, 이웃에게도 물어봐요.', 'Check the posts and area against the plan, and ask the neighbours.'], ['kkc']],
-      ['g_b5', 'receipt', ['ອາກອນທີ່ດິນ', '땅 세금 영수증', 'Land tax receipts'], ['ຂໍໃບຮັບເງິນອາກອນປະຈຳປີ ເພື່ອໃຫ້ແນ່ໃຈວ່າບໍ່ມີໜີ້ຄ້າງ.', '매년 내는 땅 세금이 밀리지 않았는지 영수증으로 봐요.', 'Check the yearly land tax receipts so nothing is unpaid.'], ['ml']]
+      ['g_b1', 'doc', ['ເບິ່ງໃບຕາດິນສະບັບແທ້', '땅 문서 원본 보기', 'See the original title'], ['ໃບຕາດິນແມ່ນເອກະສານດຽວທີ່ຢັ້ງຢືນສິດ. ຮູບຖ່າຍ ຫຼື ສຳເນົາບໍ່ພຽງພໍ.', '땅 문서는 권리를 증명하는 단 하나의 서류예요. 사진·사본으로는 안 돼요.', 'The title is the one document that proves the right. A photo or copy is not enough.'], [['ll', '99']]],
+      ['g_b2', 'id', ['ຊື່ ແລະ ຄູ່ສົມລົດ', '이름·배우자 확인', 'Names and spouse'], ['ໃບຕາດິນມີຊື່ເຈົ້າຂອງ, ຊື່ຜົວ ຫຼື ເມຍ ແລະ ຖານະເຈົ້າຂອງ. ຖ້າເປັນຂອງຮ່ວມ ທຸກຄົນຕ້ອງເຊັນ.', '땅 문서에는 주인 이름, 배우자 이름, 소유 형태가 적혀 있어요. 파는 사람 신분증과 같은지 보고, 공동 소유면 모두 서명해야 해요.', 'The title shows the holder, the spouse and the type of ownership. Match the seller’s ID; if jointly held, everyone signs.'], [['form', '4'], ['ipd']]],
+      ['g_b3', 'office', ['ກວດດ້ານຫຼັງ ແລະ ຫ້ອງການທີ່ດິນ', '뒷면·토지사무소 확인', 'Back side and land office'], ['ດ້ານຫຼັງມີຕາຕະລາງການຈຳນອງ, ການເຊົ່າ. ຖ້າບໍ່ມີການລົບລ້າງ ແມ່ນຍັງມີຜົນ. ດິນຕ້ອງບໍ່ມີຂໍ້ຂັດແຍ່ງ.', '뒷면 표에 담보·임대 등록이 적혀요. 말소 기록이 없으면 아직 걸려 있는 거예요. 분쟁이 없는 땅이어야 등록돼요.', 'The back lists mortgages and leases; without a cancellation entry they still apply. The land must be free of disputes to register.'], [['form', '4'], ['ll', '104'], ['ltp163']]],
+      ['g_b4', 'map', ['ໄປເບິ່ງສະຖານທີ່ຈິງ', '현장에서 경계 보기', 'Walk the boundaries'], ['ກວດຫຼັກໝາຍ ແລະ ເນື້ອທີ່ກັບແຜນທີ່ຕອນດິນ. ການຍ້າຍຫຼັກໝາຍແມ່ນຜິດກົດໝາຍ.', '문서의 땅 모양 그림·넓이와 현장의 경계 말뚝을 맞춰 봐요. 말뚝을 옮기는 건 불법이에요.', 'Match the boundary posts and area with the parcel plan. Moving boundary posts is illegal.'], [['ll', '95·159-4']]],
+      ['g_b5', 'receipt', ['ອາກອນທີ່ດິນ', '땅 세금 영수증', 'Land tax receipts'], ['ອາກອນທີ່ດິນຈ່າຍທຸກປີ, ແລະ ຕ້ອງໃຊ້ໃບຮັບເງິນຕອນຂຶ້ນທະບຽນການໂອນ.', '땅 세금은 매년 내야 하고, 이전 등록할 때 영수증을 내요.', 'Land tax is paid every year, and the receipt is needed to register the transfer.'], [['ll', '141-6'], ['ltl'], ['ipd']]]
     ],
     steps: [
-      ['g_s1', 1, 'doc', ['ຫ້ອງການທີ່ດິນ', '토지사무소', 'Land office'], ['ຮັບຊຸດເອກະສານ', '매매 서류 받기', 'Get the forms'], ['ຊຸດແບບຟອມສັນຍາ ແລະ ໃບສະເໜີ.', '계약서 양식과 신청서가 든 세트를 사요.', 'A set with the contract form and applications.']],
-      ['g_s2', 1, 'stamp', ['ນາຍບ້ານ', '마을장', 'Village chief'], ['ນາຍບ້ານຢັ້ງຢືນ', '마을장 확인', 'Village chief signs'], ['ນາຍບ້ານຢັ້ງຢືນໃບສະເໜີ.', '마을장(ນາຍບ້ານ)이 신청서에 확인해 줘요.', 'The village chief certifies the application.']],
-      ['g_s3', 3, 'shield', ['ຫ້ອງການທີ່ດິນ', '토지사무소', 'Land office'], ['ໃບຢັ້ງຢືນວ່າໃບຕາດິນຖືກຕ້ອງ', '땅 문서 확인서', 'Title check'], ['ຢັ້ງຢືນວ່າໃບຕາດິນແທ້ ແລະ ບໍ່ມີບັນຫາ.', '문서가 진짜이고 문제없다는 확인서예요.', 'Confirms the title is genuine and clear.']],
-      ['g_s4', 2, 'pen', ['ນາຍບ້ານ', '마을장 앞에서', 'With the village chief'], ['ເຊັນສັນຍາ', '계약서 서명', 'Sign'], ['ຜູ້ຂາຍ, ຜູ້ຊື້, ພະຍານ 3 ຄົນ ແລະ ນາຍບ້ານ.', '파는 사람·사는 사람·증인 3명·마을장이 서명해요.', 'Seller, buyer, three witnesses and the village chief sign.']],
-      ['g_s5', 3, 'stamp', ['ຊ່າງຮັບຮອງ', '공증사무소', 'Notary'], ['ຮັບຮອງສັນຍາ', '공증 받기', 'Notarise'], ['ຊ່າງຮັບຮອງຢັ້ງຢືນສັນຍາຢ່າງເປັນທາງການ.', '공증사무소가 계약서를 공식으로 인증해요.', 'The notary officially certifies the contract.']],
-      ['g_s6', 18, 'done', ['ຫ້ອງການທີ່ດິນ', '토지사무소', 'Land office'], ['ຂຶ້ນທະບຽນ → ໃບຕາດິນໃໝ່', '등록 → 새 땅 문서', 'Register → new title'], ['ໄດ້ໃບຕາດິນໃໝ່ໃນຊື່ຜູ້ຊື້. ຮອດຕອນນີ້ຈຶ່ງເປັນຂອງທ່ານແທ້.', '사는 사람 이름으로 새 문서가 나와요. 이때부터 진짜 내 것이에요.', 'A new title in the buyer’s name. Only now is it really yours.']]
+      ['g_s1', 'people', ['ນາຍບ້ານ', '마을장', 'Village chief'], ['ນາຍບ້ານ', '마을장', 'Village'], ['ຍື່ນຄຳຮ້ອງ', '신청서 내기', 'Apply'], ['ຍື່ນໜັງສືສະເໜີຕໍ່ນາຍບ້ານບ່ອນທີ່ດິນຕັ້ງຢູ່.', '땅이 있는 마을의 마을장에게 등록 신청서를 내요.', 'Submit the request to the chief of the village where the land is.'], [['ltp163']]],
+      ['g_s2', 'shield', ['ຫ້ອງການເມືອງ/ພະແນກແຂວງ', '군·도 토지 부서', 'District / provincial office'], ['ກວດໃບຕາດິນ', '문서 확인', 'Check'], ['ກວດໃບຕາດິນ', '땅 문서 확인', 'Title check'], ['ຫ້ອງການເມືອງ ແລະ ພະແນກແຂວງກວດໃບຕາດິນວ່າແທ້ ແລະ ບໍ່ມີບັນຫາ.', '군·도 사무소가 땅 문서가 진짜이고 문제없는지 확인해요.', 'The district and provincial offices verify the title.'], [['ltp163'], ['ipd']]],
+      ['g_s3', 'pen', ['ພະຍານ 3 ຄົນ + ນາຍບ້ານ ຫຼື ຊ່າງຮັບຮອງ', '증인 3명 + 마을장 또는 공증인', '3 witnesses + chief or notary'], ['ເຊັນ', '서명', 'Sign'], ['ເຊັນສັນຍາ', '계약서 서명', 'Sign the contract'], ['ເຊັນຕໍ່ໜ້າພະຍານຢ່າງໜ້ອຍ 3 ຄົນ ແລະ ນາຍບ້ານ ຫຼື ຊ່າງຮັບຮອງ.', '증인 3명 이상과 마을장(또는 공증인) 앞에서 서명해요.', 'Sign before at least three witnesses and the village chief or a notary.'], [['ltp163']]],
+      ['g_s4', 'stamp', ['ຫ້ອງການຊ່າງຮັບຮອງ', '공증사무소', 'Notary office'], ['ຮັບຮອງ', '공증', 'Notarise'], ['ຮັບຮອງສັນຍາ', '공증 받기', 'Notarise'], ['ເອກະສານເປັນພາສາລາວ ແລະ ທຸກຝ່າຍຕ້ອງມາເອງ.', '계약서는 라오어로 쓰고, 당사자가 모두 직접 가야 해요.', 'Documents must be in Lao and every party must attend.'], [['ltp163'], ['ltp14']]],
+      ['g_s5', 'bank', ['ທະນາຄານ', '은행', 'Bank'], ['ໂອນເງິນ', '송금', 'Pay'], ['ໂອນເງິນຜ່ານທະນາຄານ', '은행으로 대금 보내기', 'Pay through a bank'], ['ໂອນເຂົ້າບັນຊີຜູ້ຂາຍ. ຕ້ອງຄັດຕິດຫຼັກຖານການໂອນກັບຄຳຮ້ອງຂຶ້ນທະບຽນ, ຖ້າບໍ່ມີຈະບໍ່ຂຶ້ນທະບຽນໃຫ້.', '판 사람 계좌로 송금해요. 송금 증빙을 등록 신청서에 붙여야 하고, 없으면 등록해 주지 않아요.', 'Transfer to the seller’s account. Attach the proof to the registration application; without it the transfer is not registered.'], [['bank', '7·9']]],
+      ['g_s6', 'done', ['ຫ້ອງການທີ່ດິນເມືອງ', '군 토지사무소', 'District land office'], ['ຂຶ້ນທະບຽນ', '등록', 'Register'], ['ຂຶ້ນທະບຽນ → ໃບຕາດິນໃໝ່', '등록 → 새 땅 문서', 'Register → new title'], ['ທັງສອງຝ່າຍມາພ້ອມກັນ. ກົດໝາຍກຳນົດ 5 ວັນລັດຖະການ. ຮອດຕອນນີ້ຈຶ່ງເປັນຂອງທ່ານ.', '두 사람이 함께 가요. 법정 처리기간은 5근무일, 새 문서가 나오면 그때부터 진짜 내 것이에요.', 'Both parties attend. The law sets 5 working days. Only then is it really yours.'], [['ll', '105'], ['ipd']]]
     ],
     pay: [
-      [15, ['ເງິນມັດຈຳ', '계약금', 'Deposit'], ['ໜ້ອຍ · ມື້ເຊັນ', '조금만 · 서명하는 날', 'Small · at signing']],
-      [85, ['ສ່ວນທີ່ເຫຼືອ', '잔금', 'Balance'], ['ມື້ຍື່ນຂຶ້ນທະບຽນ', '등록 신청하는 날', 'The day you file for registration']]
+      ['money', ['ເງິນມັດຈຳ', '계약금', 'Deposit'], ['ມື້ເຊັນ', '서명할 때', 'At signing']],
+      ['bank', ['ສ່ວນທີ່ເຫຼືອ', '잔금', 'Balance'], ['ກ່ອນຍື່ນຂຶ້ນທະບຽນ', '등록 신청 전', 'Before filing']],
+      ['receipt', ['ຄັດຕິດຫຼັກຖານ', '증빙 붙여 등록', 'Attach proof'], ['ຂຶ້ນທະບຽນການປ່ຽນແປງສິດ', '이전 등록 신청', 'File the transfer'], 1]
     ],
+    memo: [['ຊື່ ແລະ ບັນຊີຜູ້ຊື້', '산 사람 이름·계좌', 'Buyer’s name and account'], ['ຊື່ ແລະ ບັນຊີຜູ້ຂາຍ', '판 사람 이름·계좌', 'Seller’s name and account'], ['ວັນ, ເວລາ, ຈຳນວນເງິນ', '날짜·시간·금액', 'Date, time, amount'], ['ຈຸດປະສົງ: ຊຳລະເງິນຊື້ສິດນຳໃຊ້ທີ່ດິນ + ເລກທີສັນຍາ', '목적: 땅 사용권 매매대금 + 계약서 번호', 'Purpose: payment for land use right + contract no.']],
+    memoCite: [['bank', '10']],
+    cashNote: [['ເຂດຫ່າງໄກທີ່ບໍ່ມີບໍລິການທະນາຄານ ຈ່າຍເງິນສົດໄດ້ ແຕ່ຕ້ອງມີການຢັ້ງຢືນຈາກອົງການປົກຄອງບ້ານ.', '은행이 없는 외딴 지역 등은 현금도 되지만 마을 행정기관의 확인이 있어야 해요.', 'In remote areas without banking, cash is allowed with certification from the village authority.'], [['bank', '7']]],
     cost: [
-      [2000, ['ອາກອນການໂອນ 2%', '양도세 2%', 'Transfer tax 2%'], ['ປົກກະຕິຜູ້ຂາຍຈ່າຍ (ນິຕິບຸກຄົນ 10%, ດິນກະສິກຳ 1%)', '보통 파는 사람이 내요 (회사가 팔면 10%, 농지는 1%)', 'Normally the seller pays (10% for a company, 1% for farmland)'], ['ml', 'vdb']],
-      [1000, ['ຄ່າທຳນຽມຂຶ້ນທະບຽນ ~1%', '등록 수수료 약 1%', 'Registration fee ~1%'], ['ຕົກລົງໃນສັນຍາວ່າໃຜຈ່າຍ', '누가 낼지 계약서에 정해요', 'Agree in the contract who pays'], ['wb']],
-      [45, ['ແບບຟອມ, ນາຍບ້ານ, ຊ່າງຮັບຮອງ', '서식·마을·공증 비용', 'Forms, village, notary'], ['ບໍ່ເຖິງ 1 ລ້ານກີບ (ກໍລະນີທະນາຄານໂລກ)', '모두 합쳐 100만 낍 미만 (세계은행 사례)', 'Under LAK 1 million in all (World Bank case)'], ['wb'], '< $50']
+      [40000000, ['ອາກອນລາຍໄດ້ຈາກການຂາຍ 2%', '양도 소득세 2%', 'Income tax on the sale 2%'], ['ຜູ້ມີລາຍໄດ້ (ຜູ້ຂາຍ) ຈ່າຍ. ດິນກະສິກຳ 1%.', '돈을 번 쪽(판 사람)이 내요. 농지는 1%.', 'Paid by the earner (the seller). 1% for farmland.'], [['itl', '34-10·39-2·39-3·44']]],
+      [20000000, ['ຄ່າທຳນຽມຂຶ້ນທະບຽນ', '등록 수수료', 'Registration fee'], ['0,2–1% ຂອງມູນຄ່າ (ຂໍ້ມູນລັດ 2017). ກວດອັດຕາປະຈຸບັນທີ່ຫ້ອງການທີ່ດິນ.', '땅값의 0.2~1% (2017년 정부 자료). 지금 요율은 토지사무소에서 확인하세요.', '0.2–1% of value (2017 government data). Confirm the current rate at the land office.'], [['ltp163']], ['4,000,000 – 20,000,000 ₭', '400만 ~ 2,000만 ₭', 'LAK 4–20 million']],
+      [60000, ['ຄ່າຮັບຮອງ', '공증료', 'Notary fee'], ['5,000 ກີບ/ໜ້າ + ໃບຢັ້ງຢືນ 20,000 ກີບ', '쪽당 5,000 ₭ + 확인서 20,000 ₭', 'LAK 5,000 per page + LAK 20,000 certificate'], [['ltp14']], ['≈ 60,000 ₭', '약 6만 ₭', '≈ LAK 60,000']]
     ],
     warn: [
-      [['ໃສ່ຊື່ຄົນອື່ນແທນ', '남의 이름을 빌려 사기', 'Buying in someone else’s name'], ['ບໍ່ໄດ້ຮັບການປົກປ້ອງ ແລະ ອາດເປັນໂມຄະ.', '법으로 보호받지 못하고 무효가 될 수 있어요.', 'It is not protected and can be void.'], ['pm']],
-      [['ຈ່າຍເງິນທັງໝົດກ່ອນຂຶ້ນທະບຽນ', '등록 전에 돈 전부 보내기', 'Paying everything before registration'], ['ກ່ອນຂຶ້ນທະບຽນ ສິດຍັງບໍ່ໂອນ.', '등록이 끝나기 전에는 아직 내 것이 아니에요.', 'Until registration, the right has not passed.'], ['wb', 'll']],
-      [['ເຊື່ອຮູບຖ່າຍເອກະສານ', '문서 사진만 믿기', 'Trusting a photo of the title'], ['ຕ້ອງເບິ່ງສະບັບແທ້ ແລະ ກວດທີ່ຫ້ອງການທີ່ດິນ.', '원본을 보고 토지사무소에서 확인해야 해요.', 'See the original and check at the land office.'], ['kkc']]
+      [['ໃຊ້ຊື່ຄົນລາວແທນ', '라오스 사람 이름을 빌려 사기', 'Buying in a Lao person’s name'], ['ຄົນຕ່າງປະເທດຖືສິດນຳໃຊ້ທີ່ດິນບໍ່ໄດ້. ອາດເປັນການຊື້ຂາຍສິດນຳໃຊ້ທີ່ດິນທີ່ຜິດກົດໝາຍ.', '외국인은 땅 사용권을 가질 수 없어요. 법이 금지한 불법 매매가 될 수 있어요.', 'Foreigners cannot hold land use rights. It can be an illegal sale of land use rights.'], [['ll', '131·159-5']]],
+      [['ຈ່າຍເງິນສົດ', '현금으로 주고받기', 'Paying in cash'], ['ບໍ່ມີຫຼັກຖານການໂອນຜ່ານທະນາຄານ ຈະບໍ່ຂຶ້ນທະບຽນການໂອນໃຫ້.', '은행 송금 증빙이 없으면 이름을 바꿔 등록해 주지 않아요.', 'Without bank transfer proof the transfer is not registered.'], [['bank', '7']]],
+      [['ເຊື່ອຮູບຖ່າຍເອກະສານ', '문서 사진만 믿기', 'Trusting a photo of the title'], ['ເບິ່ງສະບັບແທ້ ແລະ ກວດກັບຫ້ອງການທີ່ດິນ. ການປອມແປງໃບຕາດິນຖືກຫ້າມ.', '원본과 토지사무소 기록을 직접 확인하세요. 문서 위조는 법으로 금지돼 있어요.', 'See the original and check with the land office. Forging titles is prohibited.'], [['ll', '99·159-2']]]
     ],
     good: [
-      ['info', ['ສິ່ງປຸກສ້າງບໍ່ມີເອກະສານແຍກ; ໃບຕາດິນກວມເອົາສິດນຳໃຊ້ທີ່ດິນ.', '건물만 따로 된 소유 문서는 없어요. 땅 문서가 땅 사용권을 증명해요.', 'There is no separate paper for the building; the title covers the land right.'], ['pm']],
-      ['info', ['ມີໃບຕາດິນ ບໍ່ໄດ້ໝາຍຄວາມວ່າສ້າງຫຍັງກໍໄດ້. ກວດແຜນຜັງເມືອງຕ່າງຫາກ.', '문서가 있어도 아무 건물이나 지을 수 있는 건 아니에요. 도시계획을 따로 확인해요.', 'Having a title does not mean you can build anything. Check planning rules too.'], ['kkc']],
-      ['info', ['ອາກອນທີ່ດິນ ແລະ ຊັບສິນ ຈ່າຍທຸກປີ (1 ມັງກອນ – 31 ທັນວາ).', '땅·재산세는 매년(1월 1일~12월 31일) 내요.', 'Land and property tax is paid every year (1 January – 31 December).'], ['ml']]
+      ['info', ['ເມື່ອເອກະສານຄົບ ການຂຶ້ນທະບຽນການໂອນໃຊ້ 5 ວັນລັດຖະການ. ຖ້າມີຄົນຄັດຄ້ານ ຈະໂຈະໄວ້ກ່ອນ.', '서류가 갖춰지면 이전 등록은 법정 5근무일이에요. 누가 이의를 내면 해결될 때까지 멈춰요.', 'With complete papers, registration takes 5 working days by law; an objection suspends it.'], [['ll', '105']]],
+      ['info', ['ໃຊ້ດິນຕາມປະເພດ ແລະ ຈຸດປະສົງເທົ່ານັ້ນ. ປ່ຽນປະເພດດິນຕ້ອງຂໍອະນຸຍາດກ່ອນ.', '땅은 문서에 적힌 종류·용도대로만 써요. 종류를 바꾸려면 미리 허가를 받아야 해요.', 'Use land only for its category and purpose; changing the category needs prior approval.'], [['ll', '141-1·141-2']]],
+      ['info', ['ຜູ້ນຳໃຊ້ທີ່ດິນຈ່າຍອາກອນທີ່ດິນທຸກປີ.', '땅을 쓰는 사람은 매년 땅 세금을 내요.', 'Land users pay land tax every year.'], [['ll', '141-6'], ['ltl']]]
     ]
   },
   rent: {
     steps: [
-      ['g_r1', 'id', ['ກວດເຈົ້າຂອງແທ້', '진짜 집주인인지', 'Is it the real owner?'], ['ຊື່ບັດປະຈຳຕົວ = ຊື່ໃນໃບຕາດິນ (ຫຼື ໃບຢັ້ງຢືນຫ້ອງຄອນໂດ). ຖ້າບໍ່ກົງ ໃຫ້ຂໍໜັງສືມອບສິດ.', '신분증 이름 = 땅 문서(콘도면 호실 증명서) 이름. 다르면 위임장을 받아요.', 'ID name = name on the title (or condo certificate). If not, ask for a power of attorney.'], ['jc', 'tg']],
-      ['g_r2', 'money', ['ຕົກລົງເງື່ອນໄຂ', '조건 정하기', 'Agree the terms'], ['ຄ່າເຊົ່າ, ເງິນມັດຈຳ, ໄລຍະເວລາ ແລະ ໃຜຈ່າຍຄ່ານ້ຳ-ໄຟ.', '월세, 보증금, 기간, 전기·수도 요금은 누가 낼지.', 'Rent, deposit, term and who pays utilities.'], ['jc']],
-      ['g_r3', 'pen', ['ເຊັນສັນຍາ', '계약서 서명', 'Sign'], ['ສອງຝ່າຍ + ພະຍານຝ່າຍລະ 2 ຄົນ + ນາຍບ້ານ. ຖ້າເປັນໄປໄດ້ ໃຫ້ຮັບຮອງນຳ.', '양쪽 + 각자 증인 2명 + 마을장 서명. 가능하면 공증까지 받아요.', 'Both sides + two witnesses each + village chief. Notarise if you can.'], ['jc']],
-      ['g_r4', 'camera', ['ມື້ເຂົ້າຢູ່', '입주하는 날', 'Move-in day'], ['ຖ່າຍຮູບ, ຂຽນລາຍການເຄື່ອງ, ຈົດເລກມິເຕີ ແລະ ຮັບໃບຮັບເງິນ.', '사진 찍기, 비품 목록 쓰기, 계량기 숫자 적기, 영수증 받기.', 'Take photos, list the items, note the meters, get receipts.'], []]
+      ['g_r1', 'id', ['ກວດເຈົ້າຂອງແທ້', '진짜 집주인인지', 'Is it the real owner?'], ['ຊື່ບັດປະຈຳຕົວ = ຊື່ໃນໃບຕາດິນ (ຄອນໂດ: ການຂຶ້ນທະບຽນກຳມະສິດຫ້ອງ).', '신분증 이름 = 땅 문서 이름 (콘도는 호실 소유 등록) 인지 봐요.', 'ID name = name on the title (condo: the unit ownership registration).'], [['ll', '99·132']], ['ຖ້າຊື່ບໍ່ກົງ ໃຫ້ຂໍໜັງສືມອບສິດ.', '이름이 다르면 위임장을 받아요.', 'If the names differ, ask for a power of attorney.']],
+      ['g_r2', 'money', ['ຕົກລົງເງື່ອນໄຂ', '조건 정하기', 'Agree the terms'], ['ຄ່າເຊົ່າ ແລະ ການຈ່າຍ, ການນຳໃຊ້ ແລະ ການສ້ອມແປງ, ການໃຫ້ເຊົ່າຕໍ່.', '월세와 내는 방법, 사용·수리 책임, 다시 빌려주기(전대)를 정해요.', 'Rent and payment, use and repairs, sub-letting.'], [['cc', '434·435·436·438']]],
+      ['g_r3', 'pen', ['ເຊັນ ແລະ ຢັ້ງຢືນ', '서명·확인', 'Sign and certify'], ['ຄົນຕ່າງປະເທດເຊົ່າດິນຈາກຄົນລາວ: ນາຍບ້ານ ຫຼື ຊ່າງຮັບຮອງຢັ້ງຢືນ ແລະ ຂຶ້ນທະບຽນທີ່ຫ້ອງການເມືອງ.', '외국인이 라오스 국민의 땅을 빌리면 마을장이나 공증인의 확인을 받고 군 사무소에 등록해야 해요.', 'A foreigner leasing land from a Lao citizen needs certification by the village or a notary and registration at the district office.'], [['ll', '104·117']], ['ເຊົ່າເຮືອນກໍຄວນມີການຢັ້ງຢືນໄວ້ເປັນຫຼັກຖານ.', '집 임대도 확인을 받아 두면 다툼이 생겼을 때 증거가 돼요.', 'For a house rental, certification is still good evidence.']],
+      ['g_r4', 'camera', ['ມື້ເຂົ້າຢູ່', '입주하는 날', 'Move-in day'], ['ຖ່າຍຮູບ, ຂຽນລາຍການເຄື່ອງ, ຈົດເລກມິເຕີ ແລະ ຮັບໃບຮັບເງິນ.', '사진 찍기, 비품 목록 쓰기, 계량기 숫자 적기, 영수증 받기.', 'Take photos, list the items, note the meters, get receipts.'], [], null]
     ],
     must: [
       ['money', ['ຄ່າເຊົ່າ ແລະ ວັນຈ່າຍ', '월세·내는 날', 'Rent and due date']],
@@ -186,6 +208,7 @@ const GUIDE = {
       ['bell', ['ແຈ້ງຍົກເລີກລ່ວງໜ້າ', '해지 통지 기간', 'Notice to end']],
       ['people', ['ຖ້າມີບັນຫາ', '문제가 생기면', 'If there is a dispute']]
     ],
+    mustCite: [['cc', '434·435·436·437·438']],
     dep: [
       ['safe', ['ວາງເງິນມັດຈຳ', '보증금 맡기기', 'Pay the deposit'], ['ມື້ເຊັນສັນຍາ', '계약하는 날', 'On signing']],
       ['house', ['ສົ່ງຄືນເຮືອນ', '집 돌려주기', 'Hand the home back'], ['ມື້ໝົດສັນຍາ', '계약 끝나는 날', 'When the lease ends']],
@@ -193,33 +216,39 @@ const GUIDE = {
     ],
     deduct: [['ຄ່າເຊົ່າຄ້າງ', '밀린 월세', 'Unpaid rent'], ['ຄ່ານ້ຳ-ໄຟຄ້າງ', '밀린 공과금', 'Unpaid utilities'], ['ຄວາມເສຍຫາຍເກີນການໃຊ້ປົກກະຕິ', '평소 사용을 넘는 파손', 'Damage beyond normal wear']],
     good: [
-      ['info', ['ອາກອນລາຍໄດ້ຈາກຄ່າເຊົ່າ 10% ແມ່ນຂອງເຈົ້າຂອງເຮືອນ, ເວັ້ນເສຍແຕ່ສັນຍາກຳນົດອື່ນ.', '월세 소득세 10%는 집주인 몫이에요. 계약서에 따로 적으면 바꿀 수 있어요.', 'The 10% rental income tax is the landlord’s unless the contract says otherwise.'], ['pwc', 'ml']],
-      ['warn', ['ຖ້າຈ່າຍລ່ວງໜ້າ 6 ເດືອນ ຫຼື 1 ປີ ໃຫ້ຂຽນວ່າຈະໄດ້ເງິນຄືນແນວໃດ ຖ້າຍົກເລີກກ່ອນ.', '6개월·1년치를 미리 내면, 중간에 나갈 때 얼마를 돌려받는지 꼭 적어요.', 'If you prepay 6 or 12 months, write down what is refunded if you leave early.'], ['jc']],
-      ['info', ['ຄົນຕ່າງປະເທດເຊົ່າດິນໄລຍະຍາວ (ສູງສຸດ 30 ປີ) ຕ້ອງໄດ້ຮັບອະນຸມັດຈາກແຂວງ ແລະ ຂຶ້ນທະບຽນ.', '외국인이 땅을 길게(최대 30년) 빌리면 도 승인과 토지사무소 등록이 필요해요.', 'A foreigner leasing land long term (up to 30 years) needs provincial approval and registration.'], ['ll']]
+      ['info', ['ອາກອນລາຍໄດ້ຈາກຄ່າເຊົ່າ 10% ແມ່ນຜູ້ໃຫ້ເຊົ່າແຈ້ງ ແລະ ມອບພາຍໃນ 15 ວັນລັດຖະການຫຼັງຮັບເງິນ. ຖ້າຜູ້ເຊົ່າເປັນຜູ້ພັດທະນາໂຄງການ ຫຼື ຜູ້ຮັບເໝົາ ຕ້ອງຫັກໄວ້ກ່ອນຈ່າຍ.', '월세 소득세 10%는 집주인이 받은 날부터 15근무일 안에 신고·납부해요. 빌리는 쪽이 개발사·시공사면 떼고 줘야 해요.', 'The 10% rental income tax is filed by the landlord within 15 working days of payment; project developers and contractors withhold it.'], [['itl', '39-5·42']]],
+      ['warn', ['ຖ້າຈ່າຍລ່ວງໜ້າ 6 ເດືອນ ຫຼື 1 ປີ ໃຫ້ຂຽນວ່າຈະໄດ້ເງິນຄືນແນວໃດ ຖ້າຍົກເລີກກ່ອນ.', '6개월·1년치를 미리 내면, 중간에 나갈 때 얼마를 돌려받는지 꼭 적어요.', 'If you prepay 6 or 12 months, write down what is refunded if you leave early.'], []],
+      ['info', ['ຄົນຕ່າງປະເທດເຊົ່າດິນຈາກຄົນລາວໄດ້ສູງສຸດ 30 ປີ ແລະ ຕໍ່ໄດ້, ຕ້ອງໄດ້ຮັບອະນຸມັດຈາກແຂວງ.', '외국인은 라오스 국민의 땅을 최대 30년 빌릴 수 있고 연장도 돼요. 도의 승인이 필요해요.', 'Foreigners may lease land from Lao citizens for up to 30 years, renewable, with provincial approval.'], [['ll', '117']]]
     ]
   }
 };
 const PAPER_LEVELS = [
   ['strong', ['ເຂັ້ມແຂງ', '힘이 세요', 'Strong'], [
-    [['ໃບຕາດິນ', '땅 문서 (정식 증서)', 'Land title'], ['ສິດຖາວອນ. ສະບັບແທ້ມີສະບັບດຽວ.', '오래 가는 권리. 원본은 한 장뿐.', 'Lasting right. One original only.']],
-    [['ໃບຕາດິນຂອງລັດ', '국유지 문서', 'State land title'], ['ມີກຳນົດເວລາ. ຖາມວ່າເຫຼືອຈັກປີ.', '기간이 있어요. 몇 년 남았는지 물어봐요.', 'Has a term. Ask how many years are left.']],
-    [['ໃບຢັ້ງຢືນກຳມະສິດຫ້ອງ', '콘도 호실 증명서', 'Condo unit certificate'], ['ຄົນຕ່າງປະເທດຖືໄດ້.', '외국인도 가질 수 있어요.', 'Foreigners may hold one.']]
-  ]],
+    [['ໃບຕາດິນ', '땅 문서 (정식 증서)', 'Land title'], ['ເອກະສານດຽວທີ່ຢັ້ງຢືນສິດນຳໃຊ້ທີ່ດິນ.', '땅 사용권을 증명하는 단 하나의 서류.', 'The one document proving the land use right.']],
+    [['ໃບຕາດິນລັດ', '국유지 문서', 'State land title'], ['ສະແດງເປົ້າໝາຍການນຳໃຊ້ຂອງລັດ. ຖາມເງື່ອນໄຂ ແລະ ໄລຍະເວລາ.', '국가 땅의 용도가 적혀요. 조건과 기간을 물어봐요.', 'Shows the State use purpose. Ask about conditions and term.']],
+    [['ການຂຶ້ນທະບຽນກຳມະສິດຫ້ອງຄອນໂດ', '콘도 호실 소유 등록', 'Condo unit ownership registration'], ['ຄົນຕ່າງປະເທດຖືໄດ້ ຕາມອາຍຸອາຄານ.', '외국인도 건물 수명 동안 가질 수 있어요.', 'Foreigners may hold it for the life of the building.']]
+  ], [['ll', '99·132'], ['form', '3·4']]],
   ['mid', ['ປານກາງ', '중간', 'Medium'], [
-    [['ໃບຢັ້ງຢືນການສຳຫຼວດ', '측량 증명서', 'Survey certificate'], ['ຂັ້ນກ່ອນໃບຕາດິນ. ຖາມວ່າຂໍໃບຕາດິນແລ້ວບໍ.', '정식 문서 전 단계. 정식 문서를 신청했는지 물어봐요.', 'A step before a title. Ask if a title was applied for.']],
-    [['ໃບຢັ້ງຢືນການນຳໃຊ້ທີ່ດິນ', '토지 사용 증명서', 'Land use certificate'], ['ຖາມວ່າຂາຍ ຫຼື ໃຫ້ເຊົ່າໄດ້ບໍ.', '팔거나 빌려줄 수 있는 권리인지 물어봐요.', 'Ask whether it can be sold or leased.']]
-  ]],
+    [['ໃບຢັ້ງຢືນການສຳຫຼວດວັດແທກທີ່ດິນ', '측량 증명서', 'Land survey certificate'], ['ບໍ່ແມ່ນໃບຕາດິນ. ຖາມວ່າຂໍໃບຕາດິນແລ້ວບໍ.', '정식 땅 문서가 아니에요. 땅 문서를 신청했는지 물어봐요.', 'Not a title. Ask whether a title has been applied for.']],
+    [['ໃບຢັ້ງຢືນການນຳໃຊ້ທີ່ດິນ', '토지 사용 증명서', 'Land use certificate'], ['ຢັ້ງຢືນການນຳໃຊ້ ບໍ່ແມ່ນໃບຕາດິນ.', '사용 사실을 확인하는 서류로, 땅 문서와 달라요.', 'Certifies use; it is not a title.']]
+  ], [['ll', '4']]],
   ['weak', ['ອ່ອນ', '약해요', 'Weak'], [
-    [['ເອກະສານບ້ານ / ການຄອບຄອງ', '마을·점유 서류', 'Village or possession papers'], ['ສ່ຽງທີ່ສຸດ. ບໍ່ແນະນຳໃຫ້ຊື້ດ້ວຍເອກະສານນີ້.', '가장 위험해요. 이 서류만으로 사지 마세요.', 'Riskiest. Do not buy on this paper alone.']]
-  ]]
+    [['ເອກະສານບ້ານ / ການຄອບຄອງ', '마을·점유 서류', 'Village or possession papers'], ['ສ່ຽງທີ່ສຸດ. ບໍ່ຄວນຊື້ດ້ວຍເອກະສານນີ້ຢ່າງດຽວ.', '가장 위험해요. 이 서류만 믿고 사지 마세요.', 'Riskiest. Do not buy on this paper alone.']]
+  ], null]
 ];
+/* land title (individual) per the 2026 form decision, Art. 4 */
 const TITLE_PARTS = [
-  [['ຊື່ເຈົ້າຂອງ', '주인 이름', 'Holder’s name'], ['ຕ້ອງກົງກັບບັດປະຈຳຕົວຜູ້ຂາຍ.', '파는 사람 신분증과 같아야 해요.', 'Must match the seller’s ID.']],
-  [['ປະເພດດິນ ແລະ ເຂດ', '땅 종류·구역', 'Land type and zone'], ['ດິນປຸກສ້າງ ຫຼື ກະສິກຳ? ມີຜົນຕໍ່ສິ່ງທີ່ສ້າງໄດ້.', '건축지인지 농지인지에 따라 지을 수 있는 게 달라요.', 'Building or farm land decides what you can build.']],
-  [['ເລກປຶ້ມທະບຽນ ແລະ ໜ້າ', '장부·쪽 번호', 'Register book and sheet'], ['ໃຊ້ກວດກັບປຶ້ມທະບຽນທີ່ຫ້ອງການທີ່ດິນ.', '토지사무소 장부와 맞춰 보는 번호예요.', 'Used to match the land office register.']],
-  [['ເລກແຜນທີ່, ຕອນດິນ, ເນື້ອທີ່', '지도·필지 번호, 넓이', 'Map no., parcel no., area'], ['ຂຽນລົງສັນຍາໃຫ້ຄືກັນທຸກຕົວ.', '계약서에 한 글자도 다르지 않게 옮겨 적어요.', 'Copy them exactly into the contract.']],
-  [['ວັນທີອອກ, ລາຍເຊັນ, ກາຈ້ຳ', '발급일·서명·도장', 'Issue date, signature, seal'], ['ອອກໂດຍຫົວໜ້າອົງການຄຸ້ມຄອງທີ່ດິນ.', '토지 관리 기관장이 서명하고 도장을 찍어요.', 'Signed and sealed by the head of the land authority.']],
-  [['ແຜນຜັງຕອນດິນ', '땅 모양 그림', 'Parcel plan'], ['ກວດຫຼັກໝາຍ ແລະ ດິນໃກ້ຄຽງຢູ່ສະຖານທີ່ຈິງ.', '경계 말뚝과 이웃 땅을 현장에서 확인해요.', 'Check posts and neighbours on site.']]
+  [['ອົງການອອກ, ເລກທີ, ບາໂຄດ', '발급 기관·번호·바코드', 'Issuer, number, barcode'], ['ກວດກັບປຶ້ມທະບຽນທີ່ຫ້ອງການທີ່ດິນ.', '토지사무소 기록과 번호가 같은지 봐요.', 'Match the number at the land office.']],
+  [['ທີ່ຕັ້ງຕອນດິນ', '땅 위치 (도·군·마을)', 'Parcel location'], ['ຕ້ອງກົງກັບທີ່ຢູ່ແທ້.', '실제 주소와 같아야 해요.', 'Must match the real address.']],
+  [['ອອກໃຫ້ແກ່', '받은 사람 (이름·생년월일·국적·주소)', 'Issued to'], ['ຕ້ອງກົງກັບບັດປະຈຳຕົວຜູ້ຂາຍ.', '파는 사람 신분증과 같아야 해요.', 'Must match the seller’s ID.']],
+  [['ຊື່ຜົວ ຫຼື ເມຍ', '배우자 이름', 'Spouse'], ['ຖ້າມີຊື່ ຄົນນັ້ນກໍຕ້ອງເຂົ້າຮ່ວມສັນຍາ.', '이름이 있으면 그 사람도 계약에 참여해야 해요.', 'If named, that person must join the contract.']],
+  [['ການໄດ້ມາ ແລະ ຖານະເຈົ້າຂອງສິດ', '얻은 방법·소유 형태', 'How acquired, ownership type'], ['ມໍລະດົກ, ຊື້ຂາຍ, ຂອງຮ່ວມ?', '상속·매매·공동 소유인지 봐요.', 'Inheritance, purchase, joint?']],
+  [['ປະເພດທີ່ດິນ, ເຂດ', '땅 종류·구역', 'Land type, zone'], ['ໃຊ້ໄດ້ຕາມປະເພດເທົ່ານັ້ນ.', '종류대로만 쓸 수 있어요.', 'Use only as categorised.']],
+  [['ປຶ້ມທະບຽນ, ໃບທີ, ແຜນທີ່ຕາດິນ', '장부·쪽·지적도 번호', 'Register book, sheet, cadastral map'], ['ຂຽນລົງສັນຍາໃຫ້ຄືກັນທຸກຕົວ.', '계약서에 그대로 옮겨 적어요.', 'Copy exactly into the contract.']],
+  [['ຕອນດິນເລກທີ, ເນື້ອທີ່, ມາດຕາສ່ວນ', '필지 번호·넓이(㎡)·축척', 'Parcel no., area, scale'], ['ທຽບກັບເນື້ອທີ່ຕົວຈິງ.', '현장 넓이와 비교해요.', 'Compare with the real area.']],
+  [['ແຜນທີ່ຕອນດິນ', '땅 모양 그림', 'Parcel plan'], ['ກວດຫຼັກໝາຍ ແລະ ດິນໃກ້ຄຽງຢູ່ສະຖານທີ່.', '경계 말뚝·이웃 땅을 현장에서 확인해요.', 'Check posts and neighbours on site.']],
+  [['ວັນທີອອກ, ລາຍເຊັນ, ກາປະທັບ', '발급일·서명·도장', 'Date, signature, seal'], ['ຫົວໜ້າຫ້ອງການເມືອງ ຫຼື ພະແນກແຂວງ.', '군 사무소장이나 도 부서장이 서명·날인해요.', 'Head of the district office or provincial department.']],
+  [['ຕາຕະລາງດ້ານຫຼັງ', '뒷면 거래 기록 표', 'Back-side record'], ['ການຈຳນອງ ຫຼື ການເຊົ່າທີ່ບໍ່ມີການລົບລ້າງ ແມ່ນຍັງມີຜົນ.', '말소 기록이 없는 담보·임대는 아직 살아 있어요.', 'Mortgages or leases without a cancellation still apply.']]
 ];
 
 /* ---------------- contracts ---------------- */
@@ -278,7 +307,7 @@ const FIELDS = {
     ['P_area', ['ເນື້ອທີ່ (ຕາແມັດ)', '면적(㎡)', 'Area (m²)'], 'num'], ['P_addr', ['ທີ່ຕັ້ງ (ບ້ານ, ເມືອງ, ແຂວງ)', '소재지(마을·구·도)', 'Location (village, district, province)'], 'text'],
     ['P_bld', ['ສິ່ງປຸກສ້າງ', '지상 건물', 'Buildings on the land'], 'text', '', 'land'],
     ['g', ['ລາຄາ ແລະ ການຈ່າຍ', '대금·지급', 'Price and payment']],
-    ['cur', ['ສະກຸນເງິນ', '통화', 'Currency'], 'cur', 'USD'], ['price', ['ລາຄາທັງໝົດ', '총 매매대금', 'Total price'], 'num'],
+    ['cur', ['ສະກຸນເງິນ', '통화', 'Currency'], 'cur', 'LAK'], ['price', ['ລາຄາທັງໝົດ', '총 매매대금', 'Total price'], 'num'],
     ['deposit', ['ເງິນມັດຈຳ', '계약금', 'Deposit'], 'num'], ['depdate', ['ວັນຈ່າຍເງິນມັດຈຳ', '계약금 지급일', 'Deposit date'], 'date', today],
     ['regdays', ['ຂຶ້ນທະບຽນພາຍໃນ (ວັນ)', '등록 기한(일)', 'Register within (days)'], 'num', 30], ['handover', ['ວັນສົ່ງມອບ', '인도일', 'Handover date'], 'date'],
     ['g', ['ອາກອນ ແລະ ເງື່ອນໄຂ', '세금·조건', 'Tax and terms']],
@@ -315,8 +344,8 @@ const TPL = {
       [['ຊັບທີ່ຊື້-ຂາຍ', '매매 목적물', 'The property'], v => v.kind === 'condo'
         ? ['ຫ້ອງເລກທີ {P_unit} ໃນອາຄານຊຸດ {P_proj}, ໃບຢັ້ງຢືນກຳມະສິດຫ້ອງ ເລກທີ {P_title}, ເນື້ອທີ່ {P_area} ຕາແມັດ, ຕັ້ງຢູ່ {P_addr}.', '{P_proj} 콘도 {P_unit}호, 호실 소유 증명서 번호 {P_title}, 면적 {P_area}㎡, 소재지 {P_addr}.', 'Unit {P_unit} in the condominium {P_proj}, unit ownership certificate no. {P_title}, area {P_area} m², at {P_addr}.']
         : ['ສິດນຳໃຊ້ທີ່ດິນ ຕາມໃບຕາດິນເລກທີ {P_title}, ຕອນດິນເລກທີ {P_parcel}, ແຜນທີ່ເລກທີ {P_map}, ເນື້ອທີ່ {P_area} ຕາແມັດ, ຕັ້ງຢູ່ {P_addr}, ພ້ອມສິ່ງປຸກສ້າງ: {P_bld}.', '토지증서 번호 {P_title}, 필지 번호 {P_parcel}, 지적도 번호 {P_map}, 면적 {P_area}㎡, 소재지 {P_addr}의 토지사용권과 지상 건물({P_bld}).', 'The land use rights under land title no. {P_title}, parcel no. {P_parcel}, map no. {P_map}, area {P_area} m², at {P_addr}, with the buildings on it: {P_bld}.']],
-      [['ລາຄາ ແລະ ການຈ່າຍ', '대금·지급', 'Price and payment'], ['ລາຄາທັງໝົດ: {price} (ເປັນຕົວໜັງສື: ______________________)\nເງິນມັດຈຳ: {deposit}, ຈ່າຍວັນທີ {depdate}.\nສ່ວນທີ່ເຫຼືອ: {balance}, ໂອນຜ່ານທະນາຄານ ໃນມື້ຍື່ນຂຶ້ນທະບຽນການໂອນ ທີ່ຫ້ອງການທີ່ດິນ.', '총 매매대금: {price} (문자로: ______________________)\n계약금: {deposit}, {depdate} 지급.\n잔금: {balance}, 토지사무소에 이전 등록을 신청하는 날 은행 송금으로 지급.', 'Total price: {price} (in words: ______________________)\nDeposit: {deposit}, paid on {depdate}.\nBalance: {balance}, paid by bank transfer on the day the transfer is filed at the land office.']],
-      [['ການຮັບຮອງ ແລະ ຂຶ້ນທະບຽນ', '공증·이전 등록', 'Notarisation and registration'], ['ພາຍໃນ {regdays} ວັນ ນັບແຕ່ວັນເຊັນສັນຍາ, ທັງສອງຝ່າຍຮັບຮອງສັນຍາທີ່ຫ້ອງການຊ່າງຮັບຮອງ ແລະ ຂຶ້ນທະບຽນການໂອນ ທີ່ຫ້ອງການຊັບພະຍາກອນທຳມະຊາດ ແລະ ສິ່ງແວດລ້ອມ. ຜູ້ຂາຍມອບ{docname}ສະບັບແທ້, ບັດປະຈຳຕົວ, ປຶ້ມສຳມະໂນຄົວ, ໃບຮັບເງິນອາກອນທີ່ດິນ ແລະ ເອກະສານອື່ນທີ່ຈຳເປັນ.', '양측은 계약일부터 {regdays}일 안에 공증을 받고 토지사무소(DONRE)에 이전 등록을 한다. 매도인은 {docname} 원본, 신분증, 가족부, 토지세 영수증 등 필요한 서류를 낸다.', 'Within {regdays} days of signing, the parties have this agreement notarised and register the transfer at the Office of Natural Resources and Environment. The seller provides the original {docname}, ID card, family book, land tax receipts and other required papers.']],
+      [['ລາຄາ ແລະ ການຈ່າຍ', '대금·지급', 'Price and payment'], ['ລາຄາທັງໝົດ: {price} (ເປັນຕົວໜັງສື: ______________________)\nເງິນມັດຈຳ: {deposit}, ຈ່າຍວັນທີ {depdate}.\nສ່ວນທີ່ເຫຼືອ: {balance}, ຈ່າຍກ່ອນຍື່ນຂຶ້ນທະບຽນການໂອນ ທີ່ຫ້ອງການທີ່ດິນ.\nທຸກການຈ່າຍແມ່ນໂອນຜ່ານທະນາຄານ ເຂົ້າບັນຊີຂອງຜູ້ຂາຍ ໂດຍລະບຸຈຸດປະສົງ: ຊຳລະເງິນຊື້ ຂາຍ ລະຫວ່າງ ຜູ້ຊື້ ແລະ ຜູ້ຂາຍ ພ້ອມຊື່ທັງສອງຝ່າຍ ແລະ ເລກທີສັນຍານີ້. ຫຼັກຖານການໂອນຈະຄັດຕິດກັບຄຳຮ້ອງຂຶ້ນທະບຽນ.', '총 매매대금: {price} (문자로: ______________________)\n계약금: {deposit}, {depdate} 지급.\n잔금: {balance}, 토지사무소에 이전 등록을 신청하기 전에 지급.\n모든 대금은 매도인 명의 계좌로 은행 송금하고, 송금 목적에 「매매대금」과 매수인·매도인 이름, 본 계약서 번호를 적는다. 송금 증빙은 이전 등록 신청서에 첨부한다.', 'Total price: {price} (in words: ______________________)\nDeposit: {deposit}, paid on {depdate}.\nBalance: {balance}, paid before the transfer is filed at the land office.\nAll payments are made by bank transfer to the seller’s account, stating the purpose (purchase payment) with the buyer’s and seller’s names and this contract’s number. The transfer records are attached to the registration application.']],
+      [['ການຮັບຮອງ ແລະ ຂຶ້ນທະບຽນ', '공증·이전 등록', 'Notarisation and registration'], ['ພາຍໃນ {regdays} ວັນ ນັບແຕ່ວັນເຊັນສັນຍາ, ທັງສອງຝ່າຍຮັບຮອງສັນຍາທີ່ຫ້ອງການຊ່າງຮັບຮອງ ແລະ ຂຶ້ນທະບຽນການໂອນ ທີ່ຫ້ອງການກະສິກຳ ແລະ ສິ່ງແວດລ້ອມ ເມືອງ (ຫ້ອງການທີ່ດິນ). ຜູ້ຂາຍມອບ{docname}ສະບັບແທ້, ບັດປະຈຳຕົວ, ປຶ້ມສຳມະໂນຄົວ, ໃບຮັບເງິນອາກອນທີ່ດິນ ແລະ ເອກະສານອື່ນທີ່ຈຳເປັນ.', '양측은 계약일부터 {regdays}일 안에 공증을 받고 군 토지사무소(농업환경 사무소)에 이전 등록을 한다. 매도인은 {docname} 원본, 신분증, 가족부, 토지세 영수증 등 필요한 서류를 낸다.', 'Within {regdays} days of signing, the parties have this agreement notarised and register the transfer at the district Office of Agriculture and Environment (land office). The seller provides the original {docname}, ID card, family book, land tax receipts and other required papers.']],
       [['ອາກອນ ແລະ ຄ່າທຳນຽມ', '세금·비용', 'Tax and fees'], ['ຜູ້ຈ່າຍອາກອນການໂອນ: {taxp}\nຜູ້ຈ່າຍຄ່າທຳນຽມຂຶ້ນທະບຽນ, ຄ່າຮັບຮອງ ແລະ ຄ່າແບບຟອມ: {feep}', '양도세 부담: {taxp}\n등록 수수료·공증료·서식 비용 부담: {feep}', 'Transfer tax paid by: {taxp}\nRegistration, notary and form fees paid by: {feep}']],
       [['ການຮັບປະກັນຂອງຜູ້ຂາຍ', '매도인의 보증', 'Seller’s warranties'], ['ຜູ້ຂາຍຮັບປະກັນວ່າ ຕົນເປັນຜູ້ມີສິດທີ່ຖືກຕ້ອງ (ຫຼື ຮ່ວມກັບຜູ້ລົງລາຍເຊັນຂ້າງເທິງ); ຊັບນີ້ບໍ່ໄດ້ຈຳນອງ, ບໍ່ໄດ້ໃຫ້ເຊົ່າ, ບໍ່ຖືກຢຶດ ແລະ ບໍ່ມີຂໍ້ຂັດແຍ່ງ; ອາກອນທີ່ດິນຈ່າຍຄົບ; ແລະ ເຂດແດນກົງກັບແຜນຜັງ.', '매도인은 자신이 정당한 권리자(또는 위에 서명한 사람과 공동 권리자)이고, 목적물에 저당·임대·압류·분쟁이 없으며, 토지세를 모두 냈고, 경계가 도면과 같음을 보증한다.', 'The seller warrants that they are the lawful holder (or jointly with the co-signer above); that the property is not mortgaged, leased, seized or in dispute; that land tax is paid in full; and that the boundaries match the plan.']],
       [['ການສົ່ງມອບ', '인도', 'Handover'], ['ຜູ້ຂາຍສົ່ງມອບຊັບໃນສະພາບປັດຈຸບັນ ວັນທີ {handover}. ຄ່ານ້ຳ, ຄ່າໄຟ ແລະ ອາກອນ ຮອດວັນສົ່ງມອບ ແມ່ນຂອງຜູ້ຂາຍ.', '매도인은 {handover}에 현재 상태로 목적물을 넘겨준다. 인도일까지의 수도·전기 요금과 세금은 매도인이 낸다.', 'The seller hands over the property as it stands on {handover}. Water, electricity and taxes up to that day are the seller’s.']],
@@ -397,47 +426,52 @@ function body() {
 function guideHTML() {
   const buy = V.ck === 'buy', g = GUIDE[V.ck];
   const items = buy ? [...g.pre, ...g.steps] : g.steps, done = items.filter(i => D.checks[i[0]]).length;
-  const used = new Set(); const S = keys => { (keys || []).forEach(k => used.add(k)); return keys && keys.length ? srcTag(keys) : ''; };
+  const used = new Set(); const C = cs => { (cs || []).forEach(c => used.add(c[0])); return cite(cs); };
+  const tip = t => t ? `<span class="gtip">${gi('info')}${esc(G(t))}</span>` : '';
   const box = id => `<input type="checkbox" class="gck" data-ckid="${id}"${D.checks[id] ? ' checked' : ''} aria-label="${esc(G(L3.donebox))}">`;
   let h = `<div class="seg dseg" role="group">${['buy', 'rent'].map(k => `<button type="button" data-dck="${k}" aria-pressed="${V.ck === k}">${esc(U(UI[k]))}</button>`).join('')}</div>
 <div class="prog"><span style="width:${Math.round(done / items.length * 100)}%"></span></div><p class="progt">${esc(U(UI.checked).replace('{n}', done).replace('{m}', items.length))}</p>`;
   if (buy) {
-    h += `<h3 class="gh">${esc(G(L3.foreign))}</h3><div class="gcan">${g.can.map(([ic, ok, t, d]) => `<div class="${ok ? 'yes' : 'no'}"><span class="gic">${gi(ic)}<i>${gi(ok ? 'ok' : 'no')}</i></span><b>${esc(G(t))}</b><small>${esc(G(d))}</small></div>`).join('')}</div>${S(['ll', 'tg'])}`;
-    h += `<h3 class="gh">${esc(G(L3.pre))}</h3><div class="gpre">${g.pre.map(([id, ic, t, d, src], i) => `<label class="gitem"><span class="gnum">${i + 1}</span><span class="gb"><span class="gt">${gi(ic)}<b>${esc(G(t))}</b></span><span class="gd">${esc(G(d))}</span>${S(src)}</span>${box(id)}</label>`).join('')}</div>`;
-    const tot = g.steps.reduce((a, s) => a + s[1], 0);
-    h += `<h3 class="gh">${esc(G(L3.flow))}</h3><div class="gbar">${g.steps.map((s, i) => `<span style="flex:${s[1]}" title="${esc(G(s[4]))}">${i + 1}</span>`).join('')}</div><p class="gbart">${esc(G(L3.total).replace('{n}', tot))}</p>
-<ol class="gsteps">${g.steps.map(([id, days, ic, where, t, d], i) => `<li class="${i === g.steps.length - 1 ? 'key' : ''}"><label class="gitem"><span class="gnum">${i + 1}</span><span class="gb"><span class="gt">${gi(ic)}<b>${esc(G(t))}</b></span><span class="gd">${esc(G(d))}</span><span class="gmeta"><em>${esc(G(where))}</em><em>${esc(G(L3.days).replace('{n}', days))}</em></span></span>${box(id)}</label></li>`).join('')}</ol>${S(['wb'])}`;
+    h += `<h3 class="gh">${esc(G(L3.foreign))}</h3><div class="gcan">${g.can.map(([ic, ok, t, d]) => `<div class="${ok ? 'yes' : 'no'}"><span class="gic">${gi(ic)}<i>${gi(ok ? 'ok' : 'no')}</i></span><b>${esc(G(t))}</b><small>${esc(G(d))}</small></div>`).join('')}</div>${C(g.canCite)}`;
+    h += `<h3 class="gh">${esc(G(L3.pre))}</h3><div class="gpre">${g.pre.map(([id, ic, t, d, cs], i) => `<label class="gitem"><span class="gnum">${i + 1}</span><span class="gb"><span class="gt">${gi(ic)}<b>${esc(G(t))}</b></span><span class="gd">${esc(G(d))}</span>${C(cs)}</span>${box(id)}</label>`).join('')}</div>`;
+    h += `<h3 class="gh">${esc(G(L3.flow))}</h3><ol class="gstrip">${g.steps.map(([id, ic, , short], i) => `<li class="${D.checks[id] ? 'on' : ''}"><span>${gi(ic)}<i>${i + 1}</i></span><small>${esc(G(short))}</small></li>`).join('')}</ol>
+<ol class="gsteps">${g.steps.map(([id, ic, where, , t, d, cs], i) => `<li class="${i === g.steps.length - 1 ? 'key' : ''}"><label class="gitem"><span class="gnum">${i + 1}</span><span class="gb"><span class="gt">${gi(ic)}<b>${esc(G(t))}</b></span><span class="gd">${esc(G(d))}</span><span class="gmeta"><em>${esc(G(where))}</em></span>${C(cs)}</span>${box(id)}</label></li>`).join('')}</ol>`;
     const maxc = Math.max(...g.cost.map(c => c[0]));
-    h += `<h3 class="gh">${esc(G(L3.money))}</h3><div class="gpay">${g.pay.map(([w, t, d]) => `<div style="flex:${w}"><b>${esc(G(t))}</b><small>${esc(G(d))}</small></div>`).join(`<span class="garr">${gi('arrow')}</span>`)}</div><p class="gnote">${gi('info')}<span>${esc(G(L3.paynote))}</span></p>
-<p class="gsub">${esc(G(L3.costs))}</p><div class="gcost">${g.cost.map(([v, t, d, src, shown]) => `<div class="gc"><div class="gcl"><b>${esc(G(t))}</b><span>${esc(shown || '$' + v.toLocaleString('en-US'))}</span></div><div class="gcb"><i style="width:${Math.max(3, v / maxc * 100)}%"></i></div><small>${esc(G(d))}</small>${S(src)}</div>`).join('')}</div>`;
-    h += `<h3 class="gh">${esc(G(L3.careful))}</h3><div class="gwarn">${g.warn.map(([t, d, src]) => `<div><span class="gx">${gi('no')}</span><span><b>${esc(G(t))}</b><small>${esc(G(d))}</small>${S(src)}</span></div>`).join('')}</div>`;
-    h += `<h3 class="gh">${esc(G(L3.good))}</h3>${g.good.map(([ic, d, src]) => `<p class="gnote">${gi(ic)}<span>${esc(G(d))}${S(src)}</span></p>`).join('')}`;
+    h += `<h3 class="gh">${esc(G(L3.money))}</h3><div class="gflow gpay2">${g.pay.map(([ic, t, d, last]) => `<div>${gi(ic)}<b>${esc(G(t))}</b><small>${esc(G(d))}</small>${last ? '' : `<em>${esc(G(L3.viabank))}</em>`}</div>`).join(`<span class="garr">${gi('arrow')}</span>`)}</div>
+<div class="gmemo"><p>${gi('receipt')}<b>${esc(G(L3.memo))}</b></p><ul>${g.memo.map(m => `<li>${esc(G(m))}</li>`).join('')}</ul>${C(g.memoCite)}</div>
+<p class="gnote">${gi('info')}<span>${esc(G(g.cashNote[0]))}${C(g.cashNote[1])}</span></p>
+<p class="gsub">${esc(G(L3.costs))}</p><div class="gcost">${g.cost.map(([v, t, d, cs, shown]) => `<div class="gc"><div class="gcl"><b>${esc(G(t))}</b><span>${esc(shown ? G(shown) : v.toLocaleString('en-US') + ' ₭')}</span></div><div class="gcb"><i style="width:${Math.max(2, v / maxc * 100)}%"></i></div><small>${esc(G(d))}</small>${C(cs)}</div>`).join('')}</div>`;
+    h += `<h3 class="gh">${esc(G(L3.careful))}</h3><div class="gwarn">${g.warn.map(([t, d, cs]) => `<div><span class="gx">${gi('no')}</span><span><b>${esc(G(t))}</b><small>${esc(G(d))}</small>${C(cs)}</span></div>`).join('')}</div>`;
+    h += `<h3 class="gh">${esc(G(L3.good))}</h3>${g.good.map(([ic, d, cs]) => `<p class="gnote">${gi(ic)}<span>${esc(G(d))}${C(cs)}</span></p>`).join('')}`;
     h += `<button type="button" class="btnp gcta" data-dgo="sale">${gi('pen')}${esc(G(L3.write_sale))}</button>`;
   } else {
-    h += `<h3 class="gh">${esc(G(L3.rentflow))}</h3><ol class="gsteps">${g.steps.map(([id, ic, t, d, src], i) => `<li><label class="gitem"><span class="gnum">${i + 1}</span><span class="gb"><span class="gt">${gi(ic)}<b>${esc(G(t))}</b></span><span class="gd">${esc(G(d))}</span>${S(src)}</span>${box(id)}</label></li>`).join('')}</ol>`;
-    h += `<h3 class="gh">${esc(G(L3.must))}</h3><div class="gmust">${g.must.map(([ic, t]) => `<div>${gi(ic)}<span>${esc(G(t))}</span></div>`).join('')}</div>${S(['jc'])}`;
+    h += `<h3 class="gh">${esc(G(L3.rentflow))}</h3><ol class="gsteps">${g.steps.map(([id, ic, t, d, cs, tp], i) => `<li><label class="gitem"><span class="gnum">${i + 1}</span><span class="gb"><span class="gt">${gi(ic)}<b>${esc(G(t))}</b></span><span class="gd">${esc(G(d))}</span>${tip(tp)}${C(cs)}</span>${box(id)}</label></li>`).join('')}</ol>`;
+    h += `<h3 class="gh">${esc(G(L3.must))}</h3><div class="gmust">${g.must.map(([ic, t]) => `<div>${gi(ic)}<span>${esc(G(t))}</span></div>`).join('')}</div>${C(g.mustCite)}`;
     h += `<h3 class="gh">${esc(G(L3.depflow))}</h3><div class="gflow">${g.dep.map(([ic, t, d]) => `<div>${gi(ic)}<b>${esc(G(t))}</b><small>${esc(G(d))}</small></div>`).join(`<span class="garr">${gi('arrow')}</span>`)}</div>
-<p class="gsub">${esc(G(L3.deduct))}</p><div class="gtags">${g.deduct.map(t => `<span>${esc(G(t))}</span>`).join('')}</div>`;
-    h += `<h3 class="gh">${esc(G(L3.good))}</h3>${g.good.map(([ic, d, src]) => `<p class="gnote ${ic === 'warn' ? 'w' : ''}">${gi(ic)}<span>${esc(G(d))}${S(src)}</span></p>`).join('')}`;
+<p class="gsub">${esc(G(L3.deduct))}</p><div class="gtags">${g.deduct.map(t => `<span>${esc(G(t))}</span>`).join('')}</div><small class="cite none">${esc(G(L3.noofficial))}</small>`;
+    h += `<h3 class="gh">${esc(G(L3.good))}</h3>${g.good.map(([ic, d, cs]) => `<p class="gnote ${ic === 'warn' ? 'w' : ''}">${gi(ic)}<span>${esc(G(d))}${cs.length ? C(cs) : `<small class="cite none">${esc(G(L3.noofficial))}</small>`}</span></p>`).join('')}`;
     h += `<button type="button" class="btnp gcta" data-dgo="lease">${gi('pen')}${esc(G(L3.write_lease))}</button>`;
   }
   h += `<details class="gsrc"><summary>${esc(G(L3.basis))}</summary>${srcList([...used])}<p class="note">${esc(U(UI.asof))} ${esc(U(UI.notlegal))}</p></details>`;
   return h;
 }
 function papersHTML() {
-  const parcel = `<svg viewBox="0 0 200 120" class="tparcel" aria-hidden="true"><text x="8" y="16">${esc(G(L3.neighbour))}</text><text x="150" y="112">${esc(G(L3.neighbour))}</text><polygon points="40,30 160,22 172,92 52,100" /><g>${[[40, 30], [160, 22], [172, 92], [52, 100]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g><text x="106" y="66" class="tnum">№ 12</text><text x="196" y="12" class="tpost">${esc(G(L3.post))}</text></svg>`;
-  let h = `<h3 class="gh">${esc(G(L3.strength))}</h3><div class="gstr">${PAPER_LEVELS.map(([lv, name, docs]) => `<div class="lv ${lv}"><div class="lvh"><i></i><b>${esc(G(name))}</b></div>${docs.map(([n, d]) => `<div class="lvd"><b>${esc(G(n))}</b>${ci() !== 0 ? `<span lang="lo">${esc(n[0])}</span>` : ''}<small>${esc(G(d))}</small></div>`).join('')}</div>`).join('')}</div>${srcTag(['kkc', 'pm', 'tg'])}`;
-  h += `<h3 class="gh">${esc(G(L3.schem))}</h3><div class="tsch"><div class="tshd"><b lang="lo">ໃບຕາດິນ</b><small>${esc(G(L3.schem_note))}</small></div>
-<div class="tsg"><div class="tbx"><i>1</i><span>${esc(G(TITLE_PARTS[0][0]))}</span></div><div class="tbx"><i>2</i><span>${esc(G(TITLE_PARTS[1][0]))}</span></div>
-<div class="tbx"><i>3</i><span>${esc(G(TITLE_PARTS[2][0]))}</span></div><div class="tbx"><i>4</i><span>${esc(G(TITLE_PARTS[3][0]))}</span></div>
-<div class="tbx tmap"><i>6</i>${parcel}</div><div class="tbx tsig"><i>5</i><span>${esc(G(TITLE_PARTS[4][0]))}</span></div></div></div>
-<ol class="tleg">${TITLE_PARTS.map(([t, d]) => `<li><b>${esc(G(t))}</b><span>${esc(G(d))}</span></li>`).join('')}</ol>${srcTag(['liwg', 'kkc'])}`;
+  const used = new Set(); const C = cs => { (cs || []).forEach(c => used.add(c[0])); return cite(cs); };
+  const parcel = `<svg viewBox="0 0 200 120" class="tparcel" aria-hidden="true"><text x="8" y="16">${esc(G(L3.neighbour))}</text><text x="150" y="112">${esc(G(L3.neighbour))}</text><polygon points="40,30 160,22 172,92 52,100" /><g>${[[40, 30], [160, 22], [172, 92], [52, 100]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g><text x="106" y="66" class="tnum">№ ··</text><text x="196" y="12" class="tpost">${esc(G(L3.post))}</text></svg>`;
+  const P = i => G(TITLE_PARTS[i][0]), bx = (i, cls) => `<div class="tbx ${cls || ''}"><i>${i + 1}</i><span>${esc(P(i))}</span></div>`;
+  let h = `<h3 class="gh">${esc(G(L3.strength))}</h3><div class="gstr">${PAPER_LEVELS.map(([lv, name, docs, cs]) => `<div class="lv ${lv}"><div class="lvh"><i></i><b>${esc(G(name))}</b></div>${docs.map(([n, d]) => `<div class="lvd"><b>${esc(G(n))}</b>${ci() !== 0 ? `<span lang="lo">${esc(n[0])}</span>` : ''}<small>${esc(G(d))}</small></div>`).join('')}<div class="lvc">${cs ? C(cs) : `<small class="cite none">${esc(G(L3.noofficial))}</small>`}</div></div>`).join('')}</div>`;
+  h += `<h3 class="gh">${esc(G(L3.schem))}</h3><div class="tsch"><div class="tshd"><b lang="lo">ໃບຕາດິນ</b><small>${esc(G(L3.front))} · ${esc(G(L3.schem_note))}</small></div>
+<div class="tsg">${bx(0, 'tfull')}${bx(1)}${bx(2)}${bx(3)}${bx(4)}${bx(5)}${bx(6)}${bx(7, 'tfull')}<div class="tbx tmap tfull"><i>9</i>${parcel}</div>${bx(9, 'tfull tsig')}</div></div>
+<div class="tsch tbk"><div class="tshd"><b>${esc(G(L3.back))}</b></div><div class="tbx tfull"><i>11</i><table class="ttab"><tr><th>${esc(G(['ວັນທີ', '등록일', 'Date']))}</th><th>${esc(G(['ປະເພດສັນຍາ', '종류', 'Type']))}</th><th>${esc(G(['ຄູ່ສັນຍາ', '상대', 'Party']))}</th><th>${esc(G(['ລົບລ້າງ', '말소', 'Cancelled']))}</th></tr><tr><td>··</td><td>${esc(G(['ຈຳນອງ', '담보', 'Mortgage']))}</td><td>··</td><td>✔</td></tr><tr><td>··</td><td>${esc(G(['ເຊົ່າ', '임대', 'Lease']))}</td><td>··</td><td class="tlive">—</td></tr></table></div></div>
+<ol class="tleg">${TITLE_PARTS.map(([t, d]) => `<li><b>${esc(G(t))}</b><span>${esc(G(d))}</span></li>`).join('')}</ol>${C([['form', '4'], ['ll', '94·99·104']])}`;
   h += `<h3 class="gh">${esc(G(L3.idcard))}</h3><div class="gmust two"><div>${gi('id')}<span>${esc(G(['ບັດປະຈຳຕົວ', '신분증', 'ID card']))}</span></div><div>${gi('people')}<span>${esc(G(['ປຶ້ມສຳມະໂນຄົວ', '가족부(ສຳມະໂນຄົວ)', 'Family book (ສຳມະໂນຄົວ)']))}</span></div></div>
-<p class="gnote">${gi('info')}<span>${esc(G(['ຕ້ອງໃຊ້ຕອນຂຶ້ນທະບຽນ ແລະ ໂອນ. ຊື່ ແລະ ເລກຕ້ອງກົງກັບໃບຕາດິນ.', '등록·이전할 때 필요해요. 이름과 번호가 땅 문서와 같아야 해요.', 'Needed to register and transfer. Names and numbers must match the title.']))}${srcTag(['ll'])}</span></p>
-<details class="gsrc" open><summary>${esc(U(UI.links))}</summary><ol class="srcs">${['kkc', 'liwg', 'll', 'ml', 'tg'].map(k => `<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('')}</ol></details>`;
+<p class="gnote">${gi('info')}<span>${esc(G(['ຕ້ອງໃຊ້ຕອນຂຶ້ນທະບຽນ ແລະ ໂອນ, ພ້ອມໃບຢັ້ງຢືນຍາດພີ່ນ້ອງຂອງຜູ້ຊື້ ແລະ ຜູ້ຂາຍ.', '등록·이전할 때 필요해요. 산 사람과 판 사람의 친족 확인서도 함께 내요.', 'Needed to register and transfer, together with a next-of-kin certificate for buyer and seller.']))}${C([['ll', '100'], ['ipd']])}</span></p>
+<details class="gsrc" open><summary>${esc(G(L3.basis))}</summary>${srcList([...used])}</details>`;
   return h;
 }
-function srcList(keys) { return `<h3 class="srch">${esc(U(UI.sources))}</h3><ol class="srcs">${keys.map(k => `<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('')}</ol>`; }
+function srcList(keys) {
+  return `<ol class="srcs">${keys.map(k => `<li><a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(G(SRC[k].f))}</a><small>${esc(G(PUB[SRC[k].o]))}</small></li>`).join('')}</ol>`;
+}
 function fieldHTML(f, vals) {
   const [k, lab, type, , cond] = f;
   if (cond && (vals.kind || 'land') !== cond) return '';
