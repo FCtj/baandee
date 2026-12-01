@@ -299,7 +299,9 @@ const ICONS = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  check: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>'
 };
 /* item illustrations, 48px grid */
 const IICONS = {"car": "<path d=\"M5 31v-6l5-9.5h21L39 25l4 1.5V31z\"/><path d=\"M10 25h29M20 15.5V25\"/><circle class=\"f\" cx=\"14\" cy=\"31.5\" r=\"4.5\"/><circle class=\"f\" cx=\"34\" cy=\"31.5\" r=\"4.5\"/>", "pickup": "<path d=\"M4 31v-6.5l4-8.5h14v9h22v6z\"/><path d=\"M8 24.5h14\"/><circle class=\"f\" cx=\"13\" cy=\"31.5\" r=\"4.5\"/><circle class=\"f\" cx=\"36\" cy=\"31.5\" r=\"4.5\"/>", "moto": "<path d=\"M11 32h14l5-11h5\"/><path d=\"M32 21l-3-8h5\"/><path d=\"M16 26h10\"/><circle class=\"f\" cx=\"11\" cy=\"32\" r=\"5\"/><circle class=\"f\" cx=\"37\" cy=\"32\" r=\"5\"/>", "helmet": "<path d=\"M7 31a17 17 0 0 1 34 0v4H7z\"/><path d=\"M24 14v8M7 31h22a4 4 0 0 0 4-4v-3h8\"/>", "table": "<path d=\"M5 17h38v5H5z\"/><path d=\"M10 22v16M38 22v16M14 22v6h20v-6\"/>", "sofa": "<path d=\"M10 23v-6a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v6\"/><path d=\"M5 25a3.5 3.5 0 0 1 7 0v4h24v-4a3.5 3.5 0 0 1 7 0v9H5z\"/><path d=\"M9 34v4M39 34v4\"/>", "wardrobe": "<rect x=\"10\" y=\"6\" width=\"28\" height=\"34\" rx=\"2\"/><path d=\"M24 6v34M20 20v6M28 20v6M13 40v3M35 40v3\"/>", "desk": "<path d=\"M4 20h26v3H4zM7 23v15M27 23v15\"/><path d=\"M35 11v15h8M35 26v12M43 26v12\"/>", "cooker": "<path d=\"M9 19h30v15a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z\"/><path d=\"M7 19a17 9 0 0 1 34 0\"/><path d=\"M21 9h6\"/><circle cx=\"24\" cy=\"30\" r=\"3\"/>", "aircon": "<rect x=\"5\" y=\"11\" width=\"38\" height=\"15\" rx=\"3\"/><path d=\"M10 21h28M15 31l-2 5M24 31v6M33 31l2 5\"/>", "fridge": "<rect x=\"12\" y=\"4\" width=\"24\" height=\"40\" rx=\"3\"/><path d=\"M12 18h24M17 9v5M17 23v8\"/>", "washer": "<rect x=\"9\" y=\"5\" width=\"30\" height=\"38\" rx=\"3\"/><path d=\"M9 13h30M28 9h6\"/><circle cx=\"24\" cy=\"28\" r=\"9\"/><circle cx=\"15\" cy=\"9\" r=\"1\"/>", "fan": "<circle cx=\"24\" cy=\"17\" r=\"11\"/><path d=\"M24 17c-5-6 0-9 0-9M24 17c6-3 8 2 8 2M24 17c0 7-6 5-6 5\"/><path d=\"M24 28v12M15 42h18\"/>", "stove": "<rect x=\"5\" y=\"20\" width=\"38\" height=\"16\" rx=\"2\"/><circle cx=\"15\" cy=\"28\" r=\"4\"/><circle cx=\"33\" cy=\"28\" r=\"4\"/><path d=\"M11 20v-3M15 20v-4M19 20v-3M29 20v-3M33 20v-4M37 20v-3\"/>", "phone": "<rect x=\"14\" y=\"4\" width=\"20\" height=\"40\" rx=\"4\"/><path d=\"M21 8h6M22 39h4\"/>", "tablet": "<rect x=\"9\" y=\"5\" width=\"30\" height=\"38\" rx=\"3\"/><path d=\"M22 39h4\"/>", "laptop": "<rect x=\"10\" y=\"10\" width=\"28\" height=\"20\" rx=\"2\"/><path d=\"M4 36h40l-4-6H8z\"/>", "tv": "<rect x=\"5\" y=\"8\" width=\"38\" height=\"25\" rx=\"2\"/><path d=\"M17 40h14M24 33v7\"/>", "sinh": "<path d=\"M15 8h18l6 32H9z\"/><path d=\"M14 14h20M10.5 34h27M12 30l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2\"/>", "shoes": "<path d=\"M4 33v-8l10-1 7-8 4 2c0 4 3 7 7 8l10 2a3 3 0 0 1 2 3v2z\"/><path d=\"M4 33h40M17 21l3 3M20 18l3 3\"/>", "bag": "<path d=\"M8 18h32l-3 22H11z\"/><path d=\"M17 18a7 7 0 0 1 14 0M8 26h32\"/>", "stroller": "<path d=\"M6 12h5l5 17h20l4-13H14\"/><path d=\"M26 16c0-6 5-9 12-8v8\"/><circle class=\"f\" cx=\"18\" cy=\"35\" r=\"3.5\"/><circle class=\"f\" cx=\"33\" cy=\"35\" r=\"3.5\"/>", "carseat": "<path d=\"M15 6h14l3 20h6l-2 14H13L11 26z\"/><path d=\"M19 12l3 10 3-10M15 31h18\"/>", "toys": "<rect x=\"6\" y=\"26\" width=\"16\" height=\"12\" rx=\"1\"/><rect x=\"26\" y=\"26\" width=\"16\" height=\"12\" rx=\"1\"/><rect x=\"16\" y=\"12\" width=\"16\" height=\"12\" rx=\"1\"/><path d=\"M10 26v-3h4v3M30 26v-3h4v3M20 12V9h4v3\"/>", "bike": "<circle cx=\"12\" cy=\"31\" r=\"7\"/><circle cx=\"36\" cy=\"31\" r=\"7\"/><path d=\"M12 31l7-12h12l5 12M19 19l6 12H12M28 13h5l-2 6\"/>", "racket": "<ellipse cx=\"17\" cy=\"17\" rx=\"9\" ry=\"11\" transform=\"rotate(-40 17 17)\"/><path d=\"M23.5 24.5l14 14M11 13l12 8M13 9l10 14\"/>", "dumbbell": "<path d=\"M14 24h20M4 20v8M44 20v8\"/><rect x=\"7\" y=\"15\" width=\"7\" height=\"18\" rx=\"2\"/><rect x=\"34\" y=\"15\" width=\"7\" height=\"18\" rx=\"2\"/>", "ball": "<circle cx=\"24\" cy=\"24\" r=\"17\"/><path d=\"M24 15l7 5-3 8h-8l-3-8z\"/><path d=\"M24 15V7M31 20l7-3M28 28l5 7M20 28l-5 7M17 20l-7-3\"/>", "guitar": "<circle cx=\"18\" cy=\"31\" r=\"9\"/><circle cx=\"25\" cy=\"23\" r=\"6\"/><path d=\"M27 21l12-12M35 6l6 6\"/><circle cx=\"19\" cy=\"30\" r=\"2\"/>", "books": "<path d=\"M8 9h10v31H8zM18 12h9v28h-9zM28 12l8-2 7 28-8 2z\"/><path d=\"M11 15h4M21 17h3\"/>", "camera": "<rect x=\"5\" y=\"14\" width=\"38\" height=\"25\" rx=\"3\"/><path d=\"M16 14l3-5h10l3 5M36 19h3\"/><circle cx=\"24\" cy=\"26\" r=\"7\"/>", "carrier": "<rect x=\"7\" y=\"16\" width=\"34\" height=\"23\" rx=\"4\"/><path d=\"M18 10h12M20 10v6M28 10v6M14 22v11M20 22v11M26 22v11M32 22v11\"/>", "tank": "<rect x=\"5\" y=\"12\" width=\"38\" height=\"26\" rx=\"2\"/><path d=\"M5 18h38M14 30c3-3 7-3 9 0-2 3-6 3-9 0zM23 30l3-2v4zM33 26v-2M36 31v-2\"/>", "bottles": "<path d=\"M11 18h9v20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2zM13 11h5v7h-5z\"/><path d=\"M26 22h13v16a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2zM29 15h7v7h-7z\"/>", "perfume": "<rect x=\"11\" y=\"18\" width=\"26\" height=\"23\" rx=\"5\"/><path d=\"M19 12h10v6H19zM22 7h4v5h-4zM17 28h14\"/>", "plant": "<path d=\"M14 30h20l-3 12H17z\"/><path d=\"M24 30V16M24 22c-7 0-10-5-10-10 6 0 10 4 10 10zM24 18c0-6 4-10 10-10 0 6-4 10-10 10z\"/>", "boxes": "<path d=\"M5 24h18v15H5zM25 24h18v15H25zM15 9h18v15H15z\"/><path d=\"M11 24v5h6v-5M31 24v5h6v-5M21 9v5h6V9\"/>"};
@@ -560,7 +562,7 @@ function openDetail(id, center) {
 <div class="ds"><div class="dprice"><span class="dl k-${kindKey(l)}">${esc(dealLabel(l))}</span><span class="pr">${priceHTML(l)}</span>${l.status === 'pending' ? `<span class="tagf">${esc(t('pending'))}</span>` : ''}</div><div class="dttl">${esc(ti)}</div><div class="dloc">${esc(where(l))}</div><div class="facts">${facts(l)}</div></div>
 <div class="ds"><h3>${esc(t('info'))}</h3><table class="tbl">${rows(l)}</table></div>
 <div class="ds"><h3>${esc(t('desc'))}</h3><p style="margin:0">${esc(desc(l))}</p></div>
-<div class="ds"><h3>${esc(t('by'))}</h3><div class="who"><div class="av">${esc(l.seller.name.slice(0, 1))}</div><div><b>${esc(l.seller.name)}</b><small>${esc(t('r_' + l.seller.role))}${l.verified ? ' · ' + esc(t('verified')) : ''}</small></div></div></div>
+<div class="ds"><h3>${esc(t('by'))}</h3><div class="who"><div class="av">${esc(l.seller.name.slice(0, 1))}</div><div><b>${esc(l.seller.name)}</b><small>${esc(t('r_' + l.seller.role))}${l.verified ? ' · ' + esc(t('verified')) : ''}</small></div></div><div class="dact"><button type="button" class="btn2" data-contract="${esc(l.id)}">${icon('doc')}${esc(t('write_contract'))}</button><button type="button" class="btn2" data-docs="check">${icon('check')}${esc(t('deal_check'))}</button></div></div>
 <div class="ds"><h3>${esc(t('share'))}</h3><div class="share"><div class="qr">${qrSVG(url)}</div><div><p class="note" style="margin:0">${esc(t('qr_note'))}</p><div class="url">${esc(url)}</div><button type="button" class="btn2" data-copy="${esc(url)}">${esc(t('copy'))}</button></div></div></div>
 ${near.length ? `<div class="ds near"><h3>${esc(t('nearby'))}</h3>${near.map(x => card(x)).join('')}</div>` : ''}
 <div class="dbar"><button type="button" class="mhrt" data-heart="${esc(l.id)}" aria-pressed="${sv}" aria-label="${esc(t(sv ? 'unsave' : 'save'))}">${icon('heart')}</button><span class="vr"></span><div class="mbp"><b>${priceHTML(l)}</b><small>${esc(dealLabel(l))}</small></div><div class="mcta"><div class="mcon" hidden><a class="wa" href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a><a class="ln" href="https://line.me/R/msg/text/?${encodeURIComponent(ti + ' ' + url)}" target="_blank" rel="noopener">LINE</a><a class="tl" href="tel:+${digits}">${esc(t('call'))} ${esc(l.seller.phone)}</a></div><button type="button" class="mcbtn" data-mkcon aria-expanded="false">${esc(t('contact'))}</button></div></div>`;
@@ -579,7 +581,7 @@ function openModal(html, small) {
   ov.hidden = false; ov.scrollTop = 0;
   const f = p.querySelector('input:not([type=file]),select,textarea,.opt'); if (f) f.focus({ preventScroll: true });
 }
-function closeModal() { $('#ov').hidden = true; S.view = null; setBn($('#drawer').classList.contains('open') ? 'saved' : 'home'); if (S.pick) { S.pick.destroy(); S.pick = null; } if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+function closeModal() { $('#ov').hidden = true; S.view = null; setBn(window.Docs && Docs.isOpen() ? 'docs' : $('#drawer').classList.contains('open') ? 'saved' : 'home'); if (S.pick) { S.pick.destroy(); S.pick = null; } if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
 let toastT; function toast(m) { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3200); }
 function openSaved() {
   const d = $('#drawer'), items = [...S.saved].map(find).filter(Boolean);
@@ -708,6 +710,8 @@ document.addEventListener('click', e => {
   if (!tg.closest('#menu') && tg.id !== 'menuBtn') $('#menu').hidden = true;
   if (d.heart) { e.stopPropagation(); return toggleSave(d.heart); }
   if (d.bn) return bottomNav(d.bn);
+  if (d.docs) { closeModal(); closeSaved(); closeMk(); closeDetail(); return window.Docs && Docs.open(d.docs); }
+  if (d.contract) { const l = find(d.contract); closeModal(); closeDetail(); return window.Docs && Docs.fromListing(l); }
   if (d.mk) { closeSaved(); closeModal(); return openMk(d.mk); }
   if ('mkclose' in d) return closeMk();
   if ('mkarea' in d) return openArea();
@@ -766,7 +770,7 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
-  if (el.classList.contains('langSel')) { S.lang = el.value; persist(); THUMBS.clear(); renderStatic(); renderCities(); updateList(); S.pinDirty = true; MV.req(); if (S.mkSel) openMk(S.mkSel); if (!$('#detail').hidden && S.sel) openDetail(S.sel, false); if (!$('#ov').hidden && S.view) S.view(); return; }
+  if (el.classList.contains('langSel')) { S.lang = el.value; persist(); THUMBS.clear(); renderStatic(); renderCities(); updateList(); S.pinDirty = true; MV.req(); if (S.mkSel) openMk(S.mkSel); if (!$('#detail').hidden && S.sel) openDetail(S.sel, false); if (!$('#ov').hidden && S.view) S.view(); window.Docs && Docs.rerender(); return; }
   if (el.classList.contains('curSel')) { S.cur = el.value; persist(); renderStatic(); updateList(); S.pinDirty = true; MV.req(); if (S.mkSel) openMk(S.mkSel); if (!$('#detail').hidden && S.sel) openDetail(S.sel, false); return; }
   if (el.dataset && el.dataset.f) { const k = el.dataset.f; S.f[S.tab][k] = k === 'rooms' ? +el.value : el.value; renderFbar(); return applyFilters(); }
   if (el.id === 'sortSel' || el.id === 'mkSort') { S.sort = el.value; updateList(); return renderFeedKeep(); }
@@ -884,6 +888,7 @@ function openMy() {
   const u = S.user, row = (k, ic, label, extra = '') => `<button type="button" ${k}>${icon(ic)}<span>${esc(label)}</span>${extra}</button>`;
   openModal(`<div class="myh"><div class="av">${u ? esc(u.name.slice(0, 1)) : icon('user')}</div><div><b>${esc(u ? u.name : t('login'))}</b><small>${esc(u ? t('r_' + u.role) : t('my_guest'))}</small></div>${u ? `<button type="button" class="btn2" data-logout>${esc(t('logout'))}</button>` : `<button type="button" class="btnp" data-mylogin>${esc(t('login'))}</button>`}</div>
 <div class="myset"><label><span>${esc(t('set_lang'))}</span><select class="langSel">${LANGS.map(([k, n]) => o(k, n, S.lang)).join('')}</select></label><label><span>${esc(t('set_cur'))}</span><select class="curSel">${[['orig', t('cur_orig')], ['LAK', '₭ LAK'], ['USD', '$ USD'], ['THB', '฿ THB']].map(([k, n]) => o(k, n, S.cur)).join('')}</select></label></div>
+<div class="mylist">${row('data-docs="write"', 'doc', t('write_contract'))}${row('data-docs="check"', 'check', t('deal_check'))}${row('data-docs="mine"', 'list', t('my_contracts'))}</div>
 <div class="mylist">${row('data-bn="saved"', 'heart', t('saved'), `<em>${S.saved.size}</em>`)}${row('data-apply="agent"', 'agent', t('apply_agent'))}${row('data-apply="owner"', 'stay', t('apply_owner'))}</div>
 <div class="mylist">${['about', 'help', 'terms', 'privacy'].map(k => row(`data-info="${k}"`, 'info', t('f_' + k))).join('')}${row('data-openadmin', 'lock', t('admin'))}</div>
 <p class="note">${esc(t('rates'))}</p><p class="note">${esc(t('sample'))}</p>`, true);
@@ -897,14 +902,17 @@ function setSheet(open) { const b = document.body; b.classList.toggle('v-list', 
   const end = () => { if (y0 === null) return; y0 = null; list.classList.remove('drag'); list.style.transform = ''; const open = document.body.classList.contains('v-list'); setSheet(moved ? (dy < -40 ? true : dy > 40 ? false : open) : !open); };
   lh.addEventListener('pointerup', end); lh.addEventListener('pointercancel', end);
 })();
-function goHome() { closeModal(); closeSaved(); closeMk(); closeDetail(); if (feedMode()) { $('#mkt').scrollTop = 0; return; } document.body.classList.add('v-map'); document.body.classList.remove('v-list'); setToggle(); MV.resize(); MV.setCity(MV.city || 'vte'); }
+function goHome() { closeModal(); closeSaved(); closeMk(); closeDetail(); window.Docs && Docs.close(); if (feedMode()) { $('#mkt').scrollTop = 0; return; } document.body.classList.add('v-map'); document.body.classList.remove('v-list'); setToggle(); MV.resize(); MV.setCity(MV.city || 'vte'); }
 function bottomNav(k) {
   if (k === 'home') return goHome();
+  if (k === 'docs') { closeModal(); closeSaved(); closeMk(); closeDetail(); return window.Docs && (Docs.isOpen() ? Docs.close() : Docs.open('check')); }
   if (k === 'search') { closeSaved(); closeMk(); closeDetail(); const q = $('#q'); q.scrollIntoView({ block: 'nearest' }); return q.focus(); }
   if (k === 'post') { closeSaved(); return feedMode() ? choosePost('market') : openPost(); }
-  if (k === 'saved') { closeModal(); closeMk(); return $('#drawer').classList.contains('open') ? closeSaved() : openSaved(); }
-  if (k === 'my') { closeSaved(); closeMk(); return openMy(); }
+  if (k === 'saved') { closeModal(); closeMk(); window.Docs && Docs.close(); return $('#drawer').classList.contains('open') ? closeSaved() : openSaved(); }
+  if (k === 'my') { closeSaved(); closeMk(); window.Docs && Docs.close(); return openMy(); }
 }
+
+window.BD = { S, where, toast, setBn };
 
 /* ================= start ================= */
 function openFromHash() {
