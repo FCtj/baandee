@@ -905,7 +905,7 @@ function setSheet(open) { const b = document.body; b.classList.toggle('v-list', 
 function goHome() { closeModal(); closeSaved(); closeMk(); closeDetail(); window.Docs && Docs.close(); if (feedMode()) { $('#mkt').scrollTop = 0; return; } document.body.classList.add('v-map'); document.body.classList.remove('v-list'); setToggle(); MV.resize(); MV.setCity(MV.city || 'vte'); }
 function bottomNav(k) {
   if (k === 'home') return goHome();
-  if (k === 'docs') { closeModal(); closeSaved(); closeMk(); closeDetail(); return window.Docs && (Docs.isOpen() ? Docs.close() : Docs.open('check')); }
+  if (k === 'docs') { closeModal(); closeSaved(); closeMk(); closeDetail(); return window.Docs && (Docs.isOpen() ? Docs.close() : Docs.open('write')); }
   if (k === 'search') { closeSaved(); closeMk(); closeDetail(); const q = $('#q'); q.scrollIntoView({ block: 'nearest' }); return q.focus(); }
   if (k === 'post') { closeSaved(); return feedMode() ? choosePost('market') : openPost(); }
   if (k === 'saved') { closeModal(); closeMk(); window.Docs && Docs.close(); return $('#drawer').classList.contains('open') ? closeSaved() : openSaved(); }
